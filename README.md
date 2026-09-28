@@ -1,8 +1,4 @@
-# Historical Buildings Explorer
-
-CSCI 3230U — Group Project
-
-## Team Name: JMMRS
+# Team JMMRS - Historical Buildings Explorer <br> (CSCI 3230U - Group Project)
 
 ## Team Members
 
