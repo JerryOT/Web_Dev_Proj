@@ -2,19 +2,17 @@
 
 CSCI 3230U — Group Project
 
-## Team Name
-
-[Enter team name]
+## Team Name: JMMRS
 
 ## Team Members
 
 | Name | GitHub Username | Role / Interest |
 | --- | --- | --- |
-| Sagar Patel | Sagar387 |  |
-| Jerry Yang | JerryOT |  |
-| Matthew Macdonald | mMacDonald0405 |  |
-| Muhammad Hassan | mtalhah8 |  |
-| Rafay Farooqui| Faroooquii |  |
+| Sagar Patel | Sagar387 | Scripter |
+| Jerry Yang | JerryOT | Scripter |
+| Matthew Macdonald | mMacDonald0405 | Scripter |
+| Muhammad Hassan | mtalhah8 | Scripter |
+| Rafay Farooqui| Faroooquii | Scripter |
 
 ## Tentative Topic
 
