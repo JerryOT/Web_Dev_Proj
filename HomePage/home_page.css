@@ -1,0 +1,187 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+}
+
+:root {
+    --theme-color : rgb(106, 95, 255);
+}
+
+
+
+.home-menu {
+    --menu-top: 30%;
+    --menu-left: 60%;
+    --menu-width: 30%;
+    --rotate-y: -20deg;
+    --rotate-x: -2deg;
+    --title-size: 2.25rem;
+    --button-size: 1.5rem;
+
+    position: absolute;
+    top: var(--menu-top);
+    left: var(--menu-left);
+    width: var(--menu-width);
+    transform: translateY(-50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    perspective: 1000px;
+}
+.home-menu-box {
+    position: relative;
+    display: block;
+    padding: 1rem 2.5rem 1rem 2.5rem;
+
+    color: white;
+    text-decoration: none;
+    font-family: "Oswald", "Arial Narrow", sans-serif;
+    font-weight: normal;
+    letter-spacing: 3px;
+
+    background: rgba(15, 15, 18, 0.65);
+    border-left: 6px solid var(--theme-color);
+    clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 40px, 100% 100%, 30px 100%, 0 calc(100% - 30px));
+
+    transform: rotateY(var(--rotate-y)) rotateX(var(--rotate-x));
+    transform-origin: left center;
+}
+.home-menu-box-header {
+    width: 100%;
+    font-weight: 700;
+    line-height: 0.9;
+}
+.home-menu-box-header h1 {
+    font-size: var(--title-size);
+}
+.home-menu-box-listpage {
+    min-width: 260px;
+    padding: 18px 60px 18px 30px;
+    font-size: var(--button-size);
+    transition: background-color 0.3s, color 0.3s, padding-left 0.3s;
+}
+.home-menu-box-listpage:hover {
+    background: var(--theme-color);
+    color: #111;
+    padding-left: 45px;
+}
+@media (max-width: 1024px) {
+    .home-menu {
+        --menu-left: 35%;
+        --menu-width: 55%;
+        --rotate-y: -10deg;
+        --rotate-x: -3deg;
+    }
+}
+@media (max-width: 700px) {
+    .home-menu {
+        --menu-top: 50%;
+        --menu-left: 6%;
+        --menu-width: 88%;
+        --rotate-y: 0deg;
+        --rotate-x: 0deg;
+        --title-size: clamp(2rem, 10vw, 3rem);
+        --button-size: 1.2rem;
+
+        align-items: stretch;
+        gap: 14px;
+    }
+    .home-menu-box {
+        clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+    }
+    .home-menu-box-listpage {
+        min-width: 0;
+    }
+}
+
+
+
+
+
+
+.background {
+    --slide_time: 5s;
+    --slide_count: 2;
+    --cycle: calc(var(--slide_time) * var(--slide_count));
+    --enter: calc(var(--slide_time) / 5);
+
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    list-style: none;
+    overflow: hidden;
+}
+.background li {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transform: translateX(100%);
+    animation: background_slide var(--cycle) infinite;
+}
+.background li:nth-child(1) { background-image: url("Background/Chester_Cathedral.jpg"); animation-delay: calc(var(--slide_time) * 0 - var(--enter)); }
+.background li:nth-child(2) { background-image: url("Background/Castle_Arundel_Aerial_Pano.jpg"); animation-delay: calc(var(--slide_time) * 1 - var(--enter)); }
+@keyframes background_slide {
+    0% {
+        transform: translateX(100%);
+        filter: blur(5px);
+    }
+    10% {
+        transform: translateX(0);
+        filter: blur(0);
+    }
+    50% {
+        transform: translateX(0);
+        filter: blur(0);
+    }
+    60% {
+        transform: translateX(-100%);
+        filter: blur(5px);
+    }
+    100% {
+        transform: translateX(-100%);
+        filter: blur(0);
+    }
+}
+
+
+
+.background-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -9;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.8), rgba(0,0,0,0.5) 50%, rgba(0,0,0,0.8));
+}
+
+
+
+.home-button {
+    display: inline-block;
+    margin: 20px;
+    width: 40px;
+    height: 40px;
+}
+.home-button img {
+    width: 2em;
+    height: 2em;
+    transition: transform 0.2s, filter 0.2s;
+}
+.home-button:hover img {
+    transform: translateY(-2px);
+    filter: drop-shadow(0px 0px 10px var(--theme-color)) invert(30%);
+}
+@media (max-width: 700px) {
+    .home-button {
+        width: 20px;
+        height: 20px;
+    }
+}

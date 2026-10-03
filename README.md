@@ -1,10 +1,9 @@
-# Team JMMRS - Historical Buildings Explorer <br> (CSCI 3230U - Group Project)
+# Team JMMR - Historical Buildings Explorer <br> (CSCI 3230U - Group Project)
 
 ## Team Members
 
 | Name | GitHub Username | Role / Interest |
 | --- | --- | --- |
-| Sagar Patel | Sagar387 | Scripter |
 | Jerry Yang | JerryOT | Scripter |
 | Matthew Macdonald | mMacDonald0405 | Scripter |
 | Muhammad Hassan | mtalhah8 | Scripter |
