@@ -90,8 +90,6 @@ https://www.archdaily.com/?ad_name=small-logo
 
 ## Wireframes
 
-sketches of your key pages (hand-drawn, Figma, anything legible), committed to the repo
-
 ![alt text](image.png)
 
 ![alt text](image-1.png)
