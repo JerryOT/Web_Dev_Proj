@@ -4,24 +4,79 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Historical Buildings Explorer</title>
+    <link rel="stylesheet" href="Datalist/datalist.css"/>
     <link rel="stylesheet" href="HomePage/home_page.css"/>
 </head>
 <body>
 
-    <a href="index.html" class="home-button">
-        <img src="Icon/Home.png">
-    </a>
+    <header class="datalist-header">
+
+        <a href="index.html" class="home-button">
+            <img src="Icon/Home.png">
+        </a>
+
+        <h1>Historical Buildings Search</h1>
+
+        <search>
+            <form class="search-bar-container">
+                <input type="search" placeholder="Search for building..." >
+                <button type="submit">Search</button>
+            </form>
+        </search>
+    </header>
+
     <ul class="background">
-        <li></li>
-        <li></li>
     </ul>
     <div class="background-overlay"></div>
 
     
-    <main>
+    <main>  
         <!-- TODO -->
+        <div class="card-grid">
+            <div class="card">
+                <img src="HomePage\Background\Chester_Cathedral.jpg" alt="Chester Cathedral">
 
-        
+                <h2>Chester Cathedral</h2>
+                <p>Chester, England</p>
+            </div>
+
+            <div class="card">
+                <img src="HomePage\Background\Castle_Arundel_Aerial_Pano.jpg" alt="Castle Arundel">
+                <h2>Castle Arundel</h2>
+                <p>Arundel, England</p>
+            </div>
+
+            <div class="card">
+                <img src="Datalist\images\Colosseum-Rome-Italy.webp" alt="Roman Colosseum">
+                <h2>Roman Colosseum</h2>
+                <p>Rome, Italy</p>
+            </div>
+
+            <div class="card">
+                <img src="Datalist\images\leaning-tower-pisa.webp" alt="Leaning Tower of Pisa">
+                <h2>Leaning Tower of Pisa</h2>
+                <p>Pisa, Italy</p>
+            </div>
+
+            <div class="card">
+                <img src="Datalist\images\Neuschwanstein-castle.jpg" alt="Neuschwanstein Castle">
+                <h2>Neuschwanstein Castle</h2>
+                <p>Bavaria, Germany</p>
+            </div>
+
+            <div class="card">
+                <img src="Datalist\images\notre-dame.webp" alt="Notre Dame Cathedral">
+                <h2>Notre Dame Cathedral</h2>
+                <p>Paris, France</p>
+            </div>
+
+            <div class="card">
+                <img src="Datalist\images\taj-mahal.jpg" alt="Taj Mahal">
+                <h2>Taj Mahal</h2>
+                <p>Agra, India</p>
+            </div>
+
+        </div>
     </main>
 
 </body>
