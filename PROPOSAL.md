@@ -1,5 +1,3 @@
-# TODO
-
 # Team JMMR - Historical Buildings Explorer <br> (CSCI 3230U - Group Project)
 
 ## Topic
