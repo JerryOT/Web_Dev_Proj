@@ -4,10 +4,10 @@
 
 | Name | GitHub Username | Role / Interest |
 | --- | --- | --- |
-| Jerry Yang | JerryOT | Scripter |
-| Matthew Macdonald | mMacDonald0405 | Scripter |
-| Muhammad Hassan | mtalhah8 | Scripter |
-| Rafay Farooqui| Faroooquii | Scripter |
+| Jerry Yang | JerryOT | Backend lead |
+| Matthew Macdonald | mMacDonald0405 | Frontend lead |
+| Muhammad Hassan | mtalhah8 | Quality lead |
+| Rafay Farooqui| Faroooquii | Project Lead |
 
 ## Tentative Topic
 
