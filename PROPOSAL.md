@@ -48,16 +48,16 @@ The API's detailed site endpoint also provides fields such as `firstdate`, `firs
 
 We will primarily use the following fields:
 
-| API Field | Application Use |
-| --- | --- |
-| id | Unique building identifier |
-| name | Building name |
-| location | City/location |
-| country | Country |
-| lat / lon | Map/location information |
-| firstyear | Construction period |
-| type | Heritage/building type |
-| body | Building description |
+| API Field | Application Use            |
+| --------- | -------------------------- |
+| id        | Unique building identifier |
+| name      | Building name              |
+| location  | City/location              |
+| country   | Country                    |
+| lat / lon | Map/location information   |
+| firstyear | Construction period        |
+| type      | Heritage/building type     |
+| body      | Building description       |
 
 ## Comparators
 
@@ -80,13 +80,13 @@ https://www.archdaily.com/?ad_name=small-logo
 
 ## Scaled feature plan
 
-Browse historical buildings. - Rafay
-Search buildings by name.- Rafay
-Filter buildings by available fields, such as country or style. - Muhammad
-Sort buildings by name or date when available. - Muhammad
-Open a detail page for each building.- Matt
-Save favourite buildings. - Matt
-Use a controlled form, such as an advanced search form. - Jerry
+- Browse historical buildings. - Rafay
+- Search buildings by name.- Rafay
+- Filter buildings by available fields, such as country or style. - Muhammad
+- Sort buildings by name or date when available. - Muhammad
+- Open a detail page for each building.- Matt
+- Save favourite buildings. - Matt
+- Use a controlled form, such as an advanced search form. - Jerry
 
 ## Wireframes
 
