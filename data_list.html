@@ -17,12 +17,6 @@
 
         <h1>Historical Buildings Search</h1>
 
-        <search>
-            <form class="search-bar-container">
-                <input type="search" placeholder="Search for building..." >
-                <button type="submit">Search</button>
-            </form>
-        </search>
     </header>
 
     <ul class="background">
@@ -30,56 +24,10 @@
     <div class="background-overlay"></div>
 
     
-    <main>  
-
-        <div class="card-grid">
-
-            <div class="card">
-                <img src="HomePage\Background\Chester_Cathedral.jpg" alt="Chester Cathedral">
-
-                <h2>Chester Cathedral</h2>
-                <p>Chester, England</p>
-            </div>
-
-            <div class="card">
-                <img src="HomePage\Background\Castle_Arundel_Aerial_Pano.jpg" alt="Castle Arundel">
-                <h2>Castle Arundel</h2>
-                <p>Arundel, England</p>
-            </div>
-
-            <div class="card">
-                <img src="Datalist\images\Colosseum-Rome-Italy.webp" alt="Roman Colosseum">
-                <h2>Roman Colosseum</h2>
-                <p>Rome, Italy</p>
-            </div>
-
-            <div class="card">
-                <img src="Datalist\images\leaning-tower-pisa.webp" alt="Leaning Tower of Pisa">
-                <h2>Leaning Tower of Pisa</h2>
-                <p>Pisa, Italy</p>
-            </div>
-
-            <div class="card">
-                <img src="Datalist\images\Neuschwanstein-castle.jpg" alt="Neuschwanstein Castle">
-                <h2>Neuschwanstein Castle</h2>
-                <p>Bavaria, Germany</p>
-            </div>
-
-            <div class="card">
-                <img src="Datalist\images\notre-dame.webp" alt="Notre Dame Cathedral">
-                <h2>Notre Dame Cathedral</h2>
-                <p>Paris, France</p>
-            </div>
-
-            <div class="card">
-                <img src="Datalist\images\taj-mahal.jpg" alt="Taj Mahal">
-                <h2>Taj Mahal</h2>
-                <p>Agra, India</p>
-            </div>
-
-        </div>
-        
+    <main>
+        <div id="building-explorer-root"></div>
     </main>
 
+    <script type="module" src="/Datalist/main.jsx"></script>
 </body>
 </html>

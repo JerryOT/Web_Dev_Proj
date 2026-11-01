@@ -5,11 +5,13 @@ export default function SearchBar({ query, onQueryChange }) {
       role="search"
       onSubmit={(e) => e.preventDefault()}
     >
-      <input type="search" placeholder="Search for building..."
+      <input
+        type="search"
+        aria-label="Search buildings"
+        placeholder="Search for building..."
         value={query}
         onChange={(e) => onQueryChange(e.target.value)}
       />
-      <button type="submit">Search</button>
     </form>
   );
 }
