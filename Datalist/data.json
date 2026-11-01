@@ -1,0 +1,36 @@
+[
+    {
+        "name": "Chester Cathedral",
+        "location": "Chester, England",
+        "image": "/HomePage/Background/Chester_Cathedral.jpg"
+    },
+    {
+        "name": "Castle Arundel",
+        "location": "Arundel, England",
+        "image": "/HomePage/Background/Castle_Arundel_Aerial_Pano.jpg"
+    },
+    {
+        "name": "Roman Colosseum",
+        "location": "Rome, Italy",
+        "image": "/Datalist/images/Colosseum-Rome-Italy.webp" },
+    {
+        "name": "Leaning Tower of Pisa",
+        "location": "Pisa, Italy",
+        "image": "/Datalist/images/leaning-tower-pisa.webp"
+    },
+    {
+        "name": "Neuschwanstein Castle", 
+        "location": "Bavaria, Germany",
+        "image": "/Datalist/images/Neuschwanstein-castle.jpg"
+    },
+    {
+        "name": "Notre Dame Cathedral",
+        "location": "Paris, France",
+        "image": "/Datalist/images/notre-dame.webp"
+    },
+    {
+        "name": "Taj Mahal",
+        "location": "Agra, India",
+        "image": "/Datalist/images/taj-mahal.jpg"
+    }
+]
