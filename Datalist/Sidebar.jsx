@@ -34,11 +34,11 @@ export default function Sidebar({
     <aside className="filter-sidebar">
 
       <div className="sidebar-heading">
-        <h2>☷ Filters</h2>
+        <h2>Filters</h2>
         <button onClick={onReset}>Reset</button>
       </div>
 
-      {/* COUNTRY FILTER */}
+      
       <div className="filter-section">
 
         <div
@@ -70,7 +70,6 @@ export default function Sidebar({
 
       </div>
 
-      {/* PERIOD FILTER */}
       <div className="filter-section">
 
         <div
