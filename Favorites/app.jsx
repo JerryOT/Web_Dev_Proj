@@ -20,12 +20,13 @@ export default function App() {
 
   return (
     <main className="favorites-page">
-      <nav className="favorites-nav">
+      <header className="favorites-header">
+        <h1>Saved Buildings</h1>
+        <nav className="favorites-nav">
         <a href="/index.html">Home</a>
         <a href="/data_list.html">Browse Buildings</a>
-      </nav>
-
-      <h1>Saved Buildings</h1>
+        </nav>
+      </header>
 
       {favorites.length === 0 ? (
         <p>
@@ -33,18 +34,18 @@ export default function App() {
           and click the favorite button to save some.
         </p>
       ) : (
-        <ul className="favorites-grid">
+        <div className="card-grid">
           {favorites.map((b) => (
-            <li key={b.name} className="favorite-card">
+            <div key={b.name} className="card">
               <img src={b.image} alt={b.name} />
               <h2>{b.name}</h2>
               <p>{b.location} · {b.year}</p>
               <button onClick={() => removeFavorite(b.name)}>
                 <ThumbsUp size={18} fill="currentColor" /> Remove
               </button>
-            </li>
+            </div>
           ))}
-        </ul>
+        </div>
       )}
     </main>
   );

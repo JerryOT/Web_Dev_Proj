@@ -18,30 +18,39 @@
   gap: 1rem;
 }
 
-.favorites-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 1rem;
-  list-style: none;
-  padding: 0;
+.favorites-nav a {
+  color: #555;
+  font-weight: 600;
+  text-decoration: none;
 }
 
-.favorite-card {
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  padding: 0.75rem;
+.favorites-nav a:hover {
+  text-decoration: underline;
 }
 
-.favorite-card img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-  border-radius: 4px;
+.favorites-empty {
+  padding: 20px;
 }
 
-.favorite-card button {
+.favorite-remove {
+  margin: 0 20px 19px;
+}
+
+.favorite-remove button {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  padding: 6px 12px;
+  background-color: white;
+  color: #555;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 12px;
   cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.favorite-remove button:hover {
+  color: var(--theme-color);
+  border-color: var(--theme-color);
 }
