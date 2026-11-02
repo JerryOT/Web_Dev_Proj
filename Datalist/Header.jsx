@@ -12,7 +12,7 @@ export default function Header({ query, onQueryChange }) {
                 onQueryChange={onQueryChange}
             />
 
-            <a href="index.html" className="">
+            <a href="favorites.html" className="">
                 <h2><u>Saved Buildings</u></h2>
             </a>
         </header>

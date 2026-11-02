@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect} from 'react';
 
 import UpdateList from './UpdateList';
 import Header from './Header';
@@ -74,6 +74,10 @@ export default function App() {
     return [];
   }
 });
+
+useEffect(() => {
+  localStorage.setItem('favorites', JSON.stringify(favorites));
+}, [favorites]);
 
 function toggleFavorite(building) {
   setFavorites((previous) => {
