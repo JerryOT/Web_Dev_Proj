@@ -128,8 +128,8 @@ html, body {
     transform: translateX(100%);
     animation: background_slide var(--cycle) infinite;
 }
-.background li:nth-child(1) { background-image: url("Background/Chester_Cathedral.jpg"); animation-delay: calc(var(--slide_time) * 0 - var(--enter)); }
-.background li:nth-child(2) { background-image: url("Background/Castle_Arundel_Aerial_Pano.jpg"); animation-delay: calc(var(--slide_time) * 1 - var(--enter)); }
+.background li:nth-child(1) { background-image: url("/Background/Chester_Cathedral.jpg"); animation-delay: calc(var(--slide_time) * 0 - var(--enter)); }
+.background li:nth-child(2) { background-image: url("/Background/Castle_Arundel_Aerial_Pano.jpg"); animation-delay: calc(var(--slide_time) * 1 - var(--enter)); }
 @keyframes background_slide {
     0% {
         transform: translateX(100%);

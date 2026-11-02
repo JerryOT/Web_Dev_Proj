@@ -3,41 +3,41 @@
         "name": "Chester Cathedral",
         "location": "Chester, England",
         "year": "1092",
-        "image": "/HomePage/Background/Chester_Cathedral.jpg"
+        "image": "/Background/Chester_Cathedral.jpg"
     },
     {
         "name": "Castle Arundel",
         "location": "Arundel, England",
         "year": "1067",
-        "image": "/HomePage/Background/Castle_Arundel_Aerial_Pano.jpg"
+        "image": "/Background/Castle_Arundel_Aerial_Pano.jpg"
     },
     {
         "name": "Roman Colosseum",
         "location": "Rome, Italy",
         "year": "80",
-        "image": "/Datalist/images/Colosseum-Rome-Italy.webp" },
+        "image": "/Images/Colosseum-Rome-Italy.webp" },
     {
         "name": "Leaning Tower of Pisa",
         "location": "Pisa, Italy",
         "year": "1173",
-        "image": "/Datalist/images/leaning-tower-pisa.webp"
+        "image": "/Images/leaning-tower-pisa.webp"
     },
     {
         "name": "Neuschwanstein Castle", 
         "location": "Bavaria, Germany",
         "year": "1869",
-        "image": "/Datalist/images/Neuschwanstein-castle.jpg"
+        "image": "/Images/Neuschwanstein-castle.jpg"
     },
     {
         "name": "Notre Dame Cathedral",
         "location": "Paris, France",
         "year": "324",
-        "image": "/Datalist/images/notre-dame.webp"
+        "image": "/Images/notre-dame.webp"
     },
     {
         "name": "Taj Mahal",
         "location": "Agra, India",
         "year": "1632",
-        "image": "/Datalist/images/taj-mahal.jpg"
+        "image": "/Images/taj-mahal.jpg"
     }
 ]
