@@ -2,6 +2,14 @@ import SharedHeader from '../Shared/SharedHeader';
 
 import { useState, useEffect } from 'react';
 import { ThumbsUp } from 'lucide-react';
+import data from '../Datalist/data.json';
+
+
+function getDescriptionUrl(building) {
+  const name = building.name ?? data.find((entry) => entry.name === building.name)?.name;
+  return name ? `data_description.html?id=${encodeURIComponent(name)}` : null;
+}
+
 
 export default function App() {
   const [favorites, setFavorites] = useState(() => {
@@ -43,17 +51,23 @@ export default function App() {
           </p>
         ) : (
           <div className="card-grid">
-            {favorites.map((b) => (
-              <div key={b.name} className="card">
-                <img src={b.image} alt={b.name} />
-                <h2>{b.name}</h2>
-                <p>{b.location} · {b.year}</p>
-                <div className="favorite-remove">
-                  <button onClick={() => removeFavorite(b.name)}>
-                    <ThumbsUp size={16} fill="currentColor" /> Remove
+            {favorites.map((entry) => (
+              <div key={entry.name} className="card">
+                  <button
+                    className="favorite-button active"
+                    onClick={() => removeFavorite(entry.name)}
+                    aria-label={`Remove ${entry.name} from saved`}
+                  >
+                    <ThumbsUp size={20} fill="currentColor" />
                   </button>
+                  <a className="card-link" href={`data_description.html?name=${encodeURIComponent(entry.name)}`}>
+                    <>
+                      <img src={entry.image} alt={entry.name} />
+                      <h2>{entry.name}</h2>
+                      <p>{entry.location}</p>
+                    </>
+                  </a>
                 </div>
-              </div>
             ))}
           </div>
         )}
