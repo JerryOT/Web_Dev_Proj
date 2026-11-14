@@ -90,9 +90,11 @@ export default function UpdateList({
                     : 'none'
                 } />
             </button>
-            <img src={entry.image} alt={entry.name} />
-            <h2>{entry.name}</h2>
-            <p>{entry.location}</p>
+            <a className="card-link" href={`data_description.html?name=${encodeURIComponent(entry.name)}`}>
+              <img src={entry.image} alt={entry.name} />
+              <h2>{entry.name}</h2>
+              <p>{entry.location}</p>
+            </a>
           </div>
         ))
       ) : (

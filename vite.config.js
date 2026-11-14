@@ -8,7 +8,8 @@ export default defineConfig({
       input: {
         main: 'index.html',
         datalist: 'data_list.html',
-        favorites: 'favorites.html' , 
+        favorites: 'favorites.html',
+        description: 'data_description.html',
       },
     },
   },
