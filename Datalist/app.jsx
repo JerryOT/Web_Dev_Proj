@@ -1,7 +1,9 @@
+import SharedHeader from '../Shared/SharedHeader';
+
 import { useState, useEffect} from 'react';
 
+import SearchBar from './SearchBar';
 import UpdateList from './UpdateList';
-import Header from './Header';
 import Sidebar from './Sidebar';
 import data from './data.json';
 
@@ -97,33 +99,42 @@ function toggleFavorite(building) {
 
   return (
     <>
-      <Header
-        query={query}
-        onQueryChange={setQuery}
-      />
+      <SharedHeader current="browse" />
 
-      <main className='layout'>
-        <Sidebar
-          countries={countries}
-          selectedCountries={selectedCountries}
-          onCountryChange={toggleCountry}
-          selectedPeriods={selectedPeriods}
-          onPeriodChange={togglePeriod}
-          countryCounts={countryCounts}
-          periodCounts={periodCounts}
-          onReset={resetFilters}
-        />
-        <section className="results-area">
-          <UpdateList
-            query={query}
-            selectedCountries={selectedCountries}
-            selectedPeriods={selectedPeriods}
-            sortBy={sortBy}
-            favorites={favorites}
-            onToggleFavorite={toggleFavorite}
+      <main className="page">
+        <div className="page-header">
+          <div>
+              <h1 className="page-title">Browse Buildings</h1>
+          </div>
+
+          <SearchBar
+              query={query}
+              onQueryChange={setQuery}
           />
-        </section>
+        </div>
 
+        <div className="layout">
+          <Sidebar
+            countries={countries}
+            selectedCountries={selectedCountries}
+            onCountryChange={toggleCountry}
+            selectedPeriods={selectedPeriods}
+            onPeriodChange={togglePeriod}
+            countryCounts={countryCounts}
+            periodCounts={periodCounts}
+            onReset={resetFilters}
+          />
+          <section className="results-area" aria-label="Results">
+            <UpdateList
+              query={query}
+              selectedCountries={selectedCountries}
+              selectedPeriods={selectedPeriods}
+              sortBy={sortBy}
+              favorites={favorites}
+              onToggleFavorite={toggleFavorite}
+            />
+          </section>
+        </div>
       </main>
     </>
   );
