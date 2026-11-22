@@ -1,25 +1,23 @@
+import { Link, NavLink } from 'react-router';
+
 const links = [
-  { key: 'home', href: 'index.html', label: 'Home' },
-  { key: 'browse', href: 'data_list.html', label: 'Browse Buildings' },
-  { key: 'favorite', href: 'favorites.html', label: 'Favorited Buildings' },
+  { to: '/', label: 'Home', end: true },
+  { to: '/buildings', label: 'Browse Buildings' },
+  { to: '/favorites', label: 'Favorited Buildings' },
 ];
 
-export default function SiteHeader({ current }) {
+export default function SiteHeader() {
   return (
     <header className="site-header">
-      <a href="index.html" className="site-title">
+      <Link to="/" className="site-title">
         Historical Buildings
-      </a>
+      </Link>
 
       <nav className="site-nav" aria-label="Main">
         {links.map((link) => (
-          <a
-            key={link.key}
-            href={link.href}
-            aria-current={link.key === current ? 'page' : undefined}
-          >
+          <NavLink key={link.to} to={link.to} end={link.end}>
             {link.label}
-          </a>
+          </NavLink>
         ))}
       </nav>
     </header>
