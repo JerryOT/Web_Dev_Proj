@@ -1,11 +1,10 @@
-import SharedHeader from '../Shared/SharedHeader';
-
 import { useState, useEffect} from 'react';
 
 import SearchBar from './SearchBar';
 import UpdateList from './UpdateList';
 import Sidebar from './Sidebar';
 import data from './data.json';
+import './datalist.css';
 
 const periods = [
   'Before 1200',
@@ -23,7 +22,7 @@ function getPeriod(year) {
 }
 
 
-export default function App() {
+export default function Datalist() {
   
   const [query, setQuery] = useState('');
   const [selectedCountries, setSelectedCountries] = useState([]);
@@ -99,7 +98,7 @@ function toggleFavorite(building) {
 
   return (
     <>
-      <SharedHeader current="browse" />
+      <title>Browse | Historical Buildings Explorer</title>
 
       <main className="page">
         <div className="page-header">

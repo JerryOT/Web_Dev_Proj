@@ -1,17 +1,9 @@
-import SharedHeader from '../Shared/SharedHeader';
-
 import { useState, useEffect } from 'react';
 import { ThumbsUp } from 'lucide-react';
-import data from '../Datalist/data.json';
+import { Link } from 'react-router';
 
 
-function getDescriptionUrl(building) {
-  const name = building.name ?? data.find((entry) => entry.name === building.name)?.name;
-  return name ? `data_description.html?id=${encodeURIComponent(name)}` : null;
-}
-
-
-export default function App() {
+export default function Favorites() {
   const [favorites, setFavorites] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem('favorites')) || [];
@@ -30,7 +22,7 @@ export default function App() {
 
   return (
     <>
-      <SharedHeader current="favorite" />
+      <title>Favorite | Historical Buildings Explorer</title>
 
       <main className="page">
         <div className="page-header">
@@ -46,7 +38,7 @@ export default function App() {
 
         {favorites.length === 0 ? (
           <p>
-            No favorited buildings yet. <a href="/data_list.html">Browse buildings</a>{' '}
+            No favorited buildings yet. <Link to="/buildings">Browse buildings</Link>{' '}
             and click the favorite button to save some.
           </p>
         ) : (
@@ -60,13 +52,13 @@ export default function App() {
                   >
                     <ThumbsUp size={20} fill="currentColor" />
                   </button>
-                  <a className="card-link" href={`data_description.html?name=${encodeURIComponent(entry.name)}`}>
+                  <Link className="card-link" to={`/buildings/${encodeURIComponent(entry.name)}`}>
                     <>
                       <img src={entry.image} alt={entry.name} />
                       <h2>{entry.name}</h2>
                       <p>{entry.location}</p>
                     </>
-                  </a>
+                  </Link>
                 </div>
             ))}
           </div>

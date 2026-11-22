@@ -1,4 +1,5 @@
 import { ThumbsUp } from 'lucide-react';
+import { Link } from 'react-router';
 import data from './data.json';
 
 
@@ -90,11 +91,11 @@ export default function UpdateList({
                     : 'none'
                 } />
             </button>
-            <a className="card-link" href={`data_description.html?name=${encodeURIComponent(entry.name)}`}>
+            <Link className="card-link" to={`/buildings/${encodeURIComponent(entry.name)}`}>
               <img src={entry.image} alt={entry.name} />
               <h2>{entry.name}</h2>
               <p>{entry.location}</p>
-            </a>
+            </Link>
           </div>
         ))
       ) : (

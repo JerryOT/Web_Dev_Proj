@@ -1,6 +1,7 @@
-import SharedHeader from '../Shared/SharedHeader';
+import { Link } from 'react-router';
 
 import HomePageAnimation from './HomePageAnimation';
+import './home_page.css';
 
 const team = [
   { name: 'Jerry Yang', role: 'Backend lead' },
@@ -9,10 +10,10 @@ const team = [
   { name: 'Rafay Farooqui', role: 'Project lead' },
 ];
 
-export default function App() {
+export default function HomePage() {
   return (
     <>
-      <SharedHeader current="home" />
+      <title>Historical Buildings Explorer</title>
 
       <main className="page home-page">
         <section className="home-header">
@@ -24,12 +25,12 @@ export default function App() {
             </p>
 
             <div className="home-actions">
-              <a href="data_list.html" className="button button-primary">
+              <Link to="/buildings" className="button button-primary">
                 Browse buildings
-              </a>
-              <a href="favorites.html" className="button button-secondary">
+              </Link>
+              <Link to="/favorites" className="button button-secondary">
                 Saved buildings
-              </a>
+              </Link>
             </div>
           </div>
 

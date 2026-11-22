@@ -1,33 +1,26 @@
-import SharedHeader from '../Shared/SharedHeader';
-
-import { useEffect } from 'react';
+import { Link, useParams } from 'react-router';
 
 import Detail from './Detail';
 import data from '../Datalist/data.json';
+import './datadescription.css';
 
 
-function getNameFromUrl() {
-  return new URLSearchParams(window.location.search).get('name');
-}
-
-export default function App() {
-  const name = getNameFromUrl();
+export default function DataDescription() {
+  const { name } = useParams();
   const building = data.find((entry) => entry.name === name);
-
-  useEffect(() => {
-    document.title = building
-      ? `${building.name} | Historical Buildings Explorer`
-      : 'Building not found | Historical Buildings Explorer';
-  }, [building]);
 
   return (
     <>
-      <SharedHeader />
+      <title>
+        {building
+          ? `${building.name} | Historical Buildings Explorer`
+          : 'Building not found | Historical Buildings Explorer'}
+      </title>
 
       <main className="page description-page">
-        <a href="data_list.html" className="back-link">
+        <Link to="/buildings" className="back-link">
           ← Browse other buildings
-        </a>
+        </Link>
 
         {building ? (
           <Detail building={building} />

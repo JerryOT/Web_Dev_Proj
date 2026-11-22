@@ -1,0 +1,30 @@
+import { createRoot } from 'react-dom/client';
+import { createBrowserRouter } from 'react-router';
+import { RouterProvider } from 'react-router/dom';
+
+import './Shared/SharedStyle.css';
+
+import Layout from './Shared/Layout';
+import NotFound from './Shared/NotFound';
+import HomePage from './HomePage/HomePage';
+import Datalist from './Datalist/Datalist';
+import DataDescription from './DataDescription/DataDescription';
+import Favorites from './Favorites/Favorites';
+
+const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <Layout />,
+    children: [
+      { index: true, element: <HomePage /> },
+      { path: 'buildings', element: <Datalist /> },
+      { path: 'buildings/:name', element: <DataDescription /> },
+      { path: 'favorites', element: <Favorites /> },
+      { path: '*', element: <NotFound /> },
+    ],
+  },
+]);
+
+createRoot(document.getElementById('root')).render(
+  <RouterProvider router={router} />
+);
