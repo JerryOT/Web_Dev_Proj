@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { ThumbsUp } from 'lucide-react';
 import { Link } from 'react-router';
+import data from '../Datalist/data.json';
 
 
 export default function Favorites() {
@@ -52,7 +53,10 @@ export default function Favorites() {
                   >
                     <ThumbsUp size={20} fill="currentColor" />
                   </button>
-                  <Link className="card-link" to={`/buildings/${encodeURIComponent(entry.name)}`}>
+                  <Link
+                    className="card-link"
+                    to={`/buildings/${data.find((building) => building.name === entry.name)?.wikidataId ?? entry.wikidataId}`}
+                  >
                     <>
                       <img src={entry.image} alt={entry.name} />
                       <h2>{entry.name}</h2>

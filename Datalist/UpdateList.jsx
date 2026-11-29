@@ -1,15 +1,8 @@
 import { ThumbsUp } from 'lucide-react';
 import { Link } from 'react-router';
-import data from './data.json';
-
 
 function getConstructionYear(entry) {
-  if (entry.year === undefined || entry.year === null || entry.year === '') {
-    return null;
-  }
-
-  const year = Number(entry.year);
-  return Number.isFinite(year) ? year : null;
+  return Number.isFinite(entry.year) ? entry.year : null;
 }
 
 function getPeriod(year) {
@@ -22,6 +15,7 @@ function getPeriod(year) {
 
 
 export default function UpdateList({
+  buildings,
   query,
   selectedCountries,
   selectedPeriods,
@@ -31,9 +25,9 @@ export default function UpdateList({
 }) {
   const q = query.toLowerCase().trim();
 
-  const filtered = data
+  const filtered = buildings
     .filter((entry) => {
-      const country = entry.location.split(',').at(-1).trim();
+      const country = entry.country;
       const year = getConstructionYear(entry);
       const period = getPeriod(year);
 
@@ -74,30 +68,35 @@ export default function UpdateList({
   return (
     <div className="card-grid">
       {filtered.length > 0 ? (
-        filtered.map((entry) => (
-          <div className="card" key={entry.name}>
-            <button
-              className={`favorite-button ${favorites.some((item) => item.name === entry.name)
-                ? 'active'
-                : ''
-                }`}
-              onClick={() => onToggleFavorite(entry)}
-            >
-              <ThumbsUp
-                size={20}
-                fill={
-                  favorites.some((item) => item.name === entry.name)
-                    ? 'currentColor'
-                    : 'none'
-                } />
-            </button>
-            <Link className="card-link" to={`/buildings/${encodeURIComponent(entry.name)}`}>
-              <img src={entry.image} alt={entry.name} />
-              <h2>{entry.name}</h2>
-              <p>{entry.location}</p>
-            </Link>
-          </div>
-        ))
+        filtered.map((entry) => {
+          const isFavorite = favorites.some(
+            (item) => item.wikidataId === entry.wikidataId || item.name === entry.name
+          );
+
+          return (
+            <div className="card" key={entry.wikidataId}>
+              <button
+                className={`favorite-button${isFavorite ? ' active' : ''}`}
+                aria-label={`${isFavorite ? 'Remove' : 'Add'} ${entry.name} ${isFavorite ? 'from' : 'to'} favorites`}
+                aria-pressed={isFavorite}
+                onClick={() => onToggleFavorite(entry)}
+              >
+                <ThumbsUp size={20} fill={isFavorite ? 'currentColor' : 'none'} />
+              </button>
+              <Link className="card-link" to={`/buildings/${entry.wikidataId}`}>
+                {entry.image ? (
+                  <img src={entry.image} alt={entry.name} />
+                ) : (
+                  <div className="card-image-placeholder" role="img" aria-label={`No image for ${entry.name}`}>
+                    No image available
+                  </div>
+                )}
+                <h2>{entry.name}</h2>
+                <p>{entry.location}</p>
+              </Link>
+            </div>
+          );
+        })
       ) : (
         <p className="empty-state">
           No buildings match the selected filters.
