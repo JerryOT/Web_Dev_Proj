@@ -1,19 +1,60 @@
 import { Link, useParams } from 'react-router';
-
+import { useState, useEffect, isValidElement } from 'react';
+import { getBuildingDataById, isBuilding } from '../Services/WikiDataService'
 import Detail from './Detail';
 import data from '../Datalist/data.json';
 import './datadescription.css';
 
 
 export default function DataDescription() {
-  const { name } = useParams();
-  const building = data.find((entry) => entry.name === name);
+  const { id } = useParams();
+  const [building, setBuilding] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [validBuilding, setValidBuilding] = useState(false);
+
+  // const building = data.find((entry) => entry.name === name);
+
+  useEffect(() => {
+    async function fetchBuilding() {
+      try {
+        setError(null);
+
+        const isValid = await isBuilding(id);
+        setValidBuilding(isValid);
+
+        if(!isValid){
+          return;
+        }
+
+
+        const data = await getBuildingDataById(id);
+
+        setBuilding(data);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+      fetchBuilding();
+  }, [id]);
+
+  if (loading) return <p>Loading building...</p>;
+
+  if (error) return <p>{error}</p>;
+
+  if (!validBuilding) {
+    return <p>This QID does not correspond to a building</p>;
+  }
+
+  const buildingDetails = building[0];
 
   return (
     <>
       <title>
-        {building
-          ? `${building.name} | Historical Buildings Explorer`
+        {buildingDetails
+          ? `${buildingDetails.buildingLabel?.value} | Historical Buildings Explorer`
           : 'Building not found | Historical Buildings Explorer'}
       </title>
 
@@ -22,8 +63,8 @@ export default function DataDescription() {
           ← Browse other buildings
         </Link>
 
-        {building ? (
-          <Detail building={building} />
+        {buildingDetails ? (
+          <Detail building={buildingDetails} />
         ) : (
           <section className="not-found">
             <h1 className="page-title">Building not found</h1>
