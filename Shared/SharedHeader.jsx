@@ -4,8 +4,10 @@ import { Landmark, UserRound } from 'lucide-react';
 import { useAuth } from '../Auth/AuthContext';
 
 const links = [
-  { to: '/buildings', label: 'Explore' },
-  { to: '/favorites', label: 'Saved' },
+  { to: '/', label: 'Home', end: true },
+  { to: '/buildings', label: 'Browse Buildings' },
+  { to: '/favorites', label: 'Favorited Buildings' },
+  { to: '/create-account', label: 'Create Account' },
 ];
 
 export default function SiteHeader() {
