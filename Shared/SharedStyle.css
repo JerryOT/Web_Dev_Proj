@@ -361,6 +361,17 @@ button:focus-visible {
     white-space: nowrap;
 }
 
+a.auth-nav-user {
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+a.auth-nav-user:hover {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 .auth-nav-button {
     padding: 8px 12px;
     color: var(--text);

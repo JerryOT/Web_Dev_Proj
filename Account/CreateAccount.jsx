@@ -1,8 +1,7 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router';
-import { createUserWithEmailAndPassword } from 'firebase/auth';
+import { useNavigate } from 'react-router';
 
-import { auth } from './firebase';
+import { useAuth } from '../Auth/AuthContext';
 import './account.css';
 
 function friendlyError(code) {
@@ -22,6 +21,7 @@ function friendlyError(code) {
 
 export default function CreateAccount() {
   const navigate = useNavigate();
+  const { register, isConfigured } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
@@ -32,6 +32,11 @@ export default function CreateAccount() {
     event.preventDefault();
     setError('');
 
+    if (!isConfigured) {
+      setError('Firebase is not configured yet. Add your settings to .env.local and restart the server.');
+      return;
+    }
+
     if (password !== confirm) {
       setError('Passwords do not match.');
       return;
@@ -39,7 +44,7 @@ export default function CreateAccount() {
 
     setLoading(true);
     try {
-      await createUserWithEmailAndPassword(auth, email, password);
+      await register(email.trim(), password);
       navigate('/buildings');
     } catch (err) {
       console.error(err);
@@ -61,6 +66,7 @@ export default function CreateAccount() {
             Email
             <input
               type="email"
+              autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -71,6 +77,7 @@ export default function CreateAccount() {
             Password
             <input
               type="password"
+              autoComplete="new-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
@@ -81,6 +88,7 @@ export default function CreateAccount() {
             Confirm password
             <input
               type="password"
+              autoComplete="new-password"
               value={confirm}
               onChange={(e) => setConfirm(e.target.value)}
               required
