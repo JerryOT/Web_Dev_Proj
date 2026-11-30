@@ -59,5 +59,8 @@ Firebase Authentication.
 Vite environment values are public in the browser bundle. Do not put private
 service-account keys in `.env.local`.
 
+## Public url
+https://webdev-hbe.netlify.app/
+
 ## Presentation slides
 https://docs.google.com/presentation/d/1uxQs3_acG5DjdwAqPAsZ9-eeyfw6jbiBDe3FdTviZBY
