@@ -10,6 +10,7 @@ import HomePage from './HomePage/HomePage';
 import Datalist from './Datalist/Datalist';
 import DataDescription from './DataDescription/DataDescription';
 import Favorites from './Favorites/Favorites';
+import CreateAccount from './Account/CreateAccount';
 
 const router = createBrowserRouter([
   {
@@ -21,6 +22,12 @@ const router = createBrowserRouter([
       { path: 'buildings/:name', element: <DataDescription /> },
       { path: 'favorites', element: <Favorites /> },
       { path: '*', element: <NotFound /> },
+      {
+        path: 'create-account',
+        lazy: async () => ({
+          Component: (await import('./Account/CreateAccount')).default,
+        }),
+      },
     ],
   },
 ]);

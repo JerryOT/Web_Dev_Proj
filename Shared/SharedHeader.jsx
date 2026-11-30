@@ -4,6 +4,7 @@ const links = [
   { to: '/', label: 'Home', end: true },
   { to: '/buildings', label: 'Browse Buildings' },
   { to: '/favorites', label: 'Favorited Buildings' },
+  { to: '/create-account', label: 'Create Account' },
 ];
 
 export default function SiteHeader() {
