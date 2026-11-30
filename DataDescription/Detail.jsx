@@ -170,8 +170,8 @@ export default function BuildingDetail({ building, wikidataId, buildingArticle }
             <h2>Location</h2>
             <div className="location-preview">
               <Map 
-                position={building.coordinate.value}
-                buildingName = {building.buildingLabel.value}>
+                position={building.coordinate?.value}
+                buildingName = {building.buildingLabel?.value}>
               </Map>
             </div>
           </section>
@@ -181,11 +181,11 @@ export default function BuildingDetail({ building, wikidataId, buildingArticle }
             <p>Check out this buildings webpage for additional details</p>
             <a
               className="detail-external-link"
-              href={building.website.value || "No site found"}
+              href={building.website?.value || null}
               target="_blank"
               rel="noreferrer"
             >
-              View this buildings page <ExternalLink size={14} aria-hidden="true" />
+              {'View this buildings page' || null} <ExternalLink size={14} aria-hidden="true" />
             </a>
           </section>
         </aside>
