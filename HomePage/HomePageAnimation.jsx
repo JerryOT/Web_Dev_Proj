@@ -28,7 +28,7 @@ export default function Slideshow() {
 
         return (
           <img
-            key={building.id}
+            key={building.wikidataId}
             className={`home-slide ${state}`}
             src={building.image}
             alt=""

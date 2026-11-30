@@ -7,6 +7,12 @@ export default function Layout() {
     <>
       <SharedHeader />
       <Outlet />
+      <footer className="site-footer">
+        <span>Historical Buildings Explorer</span>
+        <a href="https://www.wikidata.org/" target="_blank" rel="noreferrer">
+          Data from Wikidata
+        </a>
+      </footer>
       <ScrollRestoration />
     </>
   );

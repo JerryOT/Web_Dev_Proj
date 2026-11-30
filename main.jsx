@@ -10,6 +10,8 @@ import HomePage from './HomePage/HomePage';
 import Datalist from './Datalist/Datalist';
 import DataDescription from './DataDescription/DataDescription';
 import Favorites from './Favorites/Favorites';
+import AuthPage from './Auth/AuthPage';
+import { AuthProvider } from './Auth/AuthContext';
 
 const router = createBrowserRouter([
   {
@@ -20,11 +22,15 @@ const router = createBrowserRouter([
       { path: 'buildings', element: <Datalist /> },
       { path: 'buildings/:id', element: <DataDescription /> },
       { path: 'favorites', element: <Favorites /> },
+      { path: 'login', element: <AuthPage mode="login" /> },
+      { path: 'register', element: <AuthPage mode="register" /> },
       { path: '*', element: <NotFound /> },
     ],
   },
 ]);
 
 createRoot(document.getElementById('root')).render(
-  <RouterProvider router={router} />
+  <AuthProvider>
+    <RouterProvider router={router} />
+  </AuthProvider>
 );

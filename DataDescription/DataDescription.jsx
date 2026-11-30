@@ -1,8 +1,7 @@
 import { Link, useParams } from 'react-router';
-import { useState, useEffect, isValidElement } from 'react';
-import { getBuildingDataById, isBuilding } from '../Services/WikiDataService'
+import { useState, useEffect } from 'react';
+import { getBuildingDataById, isBuilding } from '../Services/WikiDataService';
 import Detail from './Detail';
-import data from '../Datalist/data.json';
 import './datadescription.css';
 
 
@@ -13,42 +12,74 @@ export default function DataDescription() {
   const [error, setError] = useState(null);
   const [validBuilding, setValidBuilding] = useState(false);
 
-  // const building = data.find((entry) => entry.name === name);
-
   useEffect(() => {
-    async function fetchBuilding() {
-      try {
-        setError(null);
+    let cancelled = false;
 
+    async function fetchBuilding() {
+      setLoading(true);
+      setError(null);
+      setBuilding(null);
+      setValidBuilding(false);
+
+      try {
         const isValid = await isBuilding(id);
+        if (cancelled) return;
         setValidBuilding(isValid);
 
-        if(!isValid){
+        if (!isValid) {
           return;
         }
 
-
-        const data = await getBuildingDataById(id);
-
-        setBuilding(data);
+        const buildingData = await getBuildingDataById(id);
+        if (!cancelled) setBuilding(buildingData);
       } catch (err) {
-        setError(err.message);
+        if (!cancelled) setError(err.message);
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     }
-      fetchBuilding();
+
+    fetchBuilding();
+    return () => {
+      cancelled = true;
+    };
   }, [id]);
 
-  if (loading) return <p>Loading building...</p>;
-
-  if (error) return <p>{error}</p>;
-
-  if (!validBuilding) {
-    return <p>This QID does not correspond to a building</p>;
+  if (loading) {
+    return (
+      <main className="page description-page">
+        <section className="detail-state" role="status">
+          <p>Loading building details...</p>
+        </section>
+      </main>
+    );
   }
 
-  const buildingDetails = building[0];
+  if (error) {
+    return (
+      <main className="page description-page">
+        <section className="detail-state" role="alert">
+          <h1>Couldn’t load this building</h1>
+          <p>{error}</p>
+          <Link className="button button-secondary" to="/buildings">Back to exploring</Link>
+        </section>
+      </main>
+    );
+  }
+
+  if (!validBuilding) {
+    return (
+      <main className="page description-page">
+        <section className="detail-state">
+          <h1>Building not found</h1>
+          <p>This identifier doesn’t match a building in the collection.</p>
+          <Link to="/buildings" className="button button-primary">Browse buildings</Link>
+        </section>
+      </main>
+    );
+  }
+
+  const buildingDetails = building?.[0];
 
   return (
     <>
@@ -58,22 +89,17 @@ export default function DataDescription() {
           : 'Building not found | Historical Buildings Explorer'}
       </title>
 
-      <main className="page description-page">
-        <Link to="/buildings" className="back-link">
-          ← Browse other buildings
-        </Link>
-
-        {buildingDetails ? (
-          <Detail building={buildingDetails} />
-        ) : (
-          <section className="not-found">
+      {buildingDetails ? (
+        <Detail key={id} building={buildingDetails} wikidataId={id} />
+      ) : (
+        <main className="page description-page">
+          <section className="detail-state">
             <h1 className="page-title">Building not found</h1>
-            <p>
-              Couldn't find this in data set
-            </p>
+            <p>We couldn’t find this building in the collection.</p>
+            <Link to="/buildings" className="button button-primary">Browse buildings</Link>
           </section>
-        )}
-      </main>
+        </main>
+      )}
     </>
   );
 }

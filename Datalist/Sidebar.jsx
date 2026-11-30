@@ -35,22 +35,23 @@ export default function Sidebar({
 
       <div className="sidebar-heading">
         <h2>Filters</h2>
-        <button onClick={onReset}>Reset</button>
+        <button type="button" onClick={onReset}>Reset</button>
       </div>
 
-      
       <div className="filter-section">
-
-        <div
+        <button
+          type="button"
           className="section-heading"
           onClick={() => toggleSection('country')}
+          aria-expanded={openSections.country}
+          aria-controls="country-filter-options"
         >
           <h3>Country</h3>
-          <span>{openSections.country ? '⌃' : '⌄'}</span>
-        </div>
+          <span aria-hidden="true">{openSections.country ? '⌃' : '⌄'}</span>
+        </button>
 
         {openSections.country && (
-          <div className="filter-options">
+          <div className="filter-options" id="country-filter-options">
             {countries.map((country) => (
               <label className="filter-option" key={country}>
                 <span>
@@ -67,21 +68,22 @@ export default function Sidebar({
             ))}
           </div>
         )}
-
       </div>
 
       <div className="filter-section">
-
-        <div
+        <button
+          type="button"
           className="section-heading"
           onClick={() => toggleSection('period')}
+          aria-expanded={openSections.period}
+          aria-controls="period-filter-options"
         >
           <h3>Period</h3>
-          <span>{openSections.period ? '⌃' : '⌄'}</span>
-        </div>
+          <span aria-hidden="true">{openSections.period ? '⌃' : '⌄'}</span>
+        </button>
 
         {openSections.period && (
-          <div className="filter-options">
+          <div className="filter-options" id="period-filter-options">
             {periods.map((period) => (
               <label className="filter-option" key={period}>
                 <span>
@@ -98,9 +100,7 @@ export default function Sidebar({
             ))}
           </div>
         )}
-
       </div>
-
     </aside>
   );
 }

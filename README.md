@@ -45,3 +45,16 @@ rather than assumed.
 - Use a controlled form, such as an advanced search form.
 
 These features are tentative and will be refined for Milestone 1.
+
+## Firebase Authentication Setup
+
+The app supports email/password account creation, login, and logout through
+Firebase Authentication.
+
+1. Create a Firebase project and register a web app.
+2. In Firebase Console, enable **Authentication → Sign-in method → Email/Password**.
+3. Copy `.env.example` to `.env.local` and fill in the web app configuration values.
+4. Restart the Vite development server.
+
+Vite environment values are public in the browser bundle. Do not put private
+service-account keys in `.env.local`.
