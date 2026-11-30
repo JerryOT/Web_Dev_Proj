@@ -1,4 +1,6 @@
-export default function BuildingDetail({ building }) {
+import Map from './Map'
+
+export default function BuildingDetail({ building, buildingArticle}) {
   return (
     <article className="building-detail">
       <img src={building.image?.value} alt={building.buildingLabel?.value} />
@@ -18,15 +20,20 @@ export default function BuildingDetail({ building }) {
           <dd>{building.styleLabel?.value}</dd>
           
         </dl>
+        <Map position={building.coordinate.value} title = {building.buildingLabel.value}>
+          
+        </Map>
+        {buildingArticle ? (
+          // <p className="building-description">{building.description?.value}</p>
+          <p className="building-description">{buildingArticle}</p>
 
-        {building.description ? (
-          <p className="building-description">{building.description?.value}</p>
         ) : (
           <p className="building-description missing">
             No description available yet.
           </p>
         )}
       </div>
+
     </article>
   );
 }

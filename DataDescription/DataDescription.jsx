@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router';
 import { useState, useEffect, isValidElement } from 'react';
-import { getBuildingDataById, isBuilding } from '../Services/WikiDataService'
+import { getBuildingDataById, isBuilding, getBuildingArticle } from '../Services/WikiDataService'
 import Detail from './Detail';
 import data from '../Datalist/data.json';
 import './datadescription.css';
@@ -9,16 +9,22 @@ import './datadescription.css';
 export default function DataDescription() {
   const { id } = useParams();
   const [building, setBuilding] = useState(null);
+  const [wikipediaData, setWikipediaData] = useState(null)
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [validBuilding, setValidBuilding] = useState(false);
 
-  // const building = data.find((entry) => entry.name === name);
 
   useEffect(() => {
     async function fetchBuilding() {
       try {
+        // clear states whenever data loads
         setError(null);
+        setLoading(true);
+        setError(null);
+        setBuilding(null);
+        setWikipediaData(null);
+        setValidBuilding(false);
 
         const isValid = await isBuilding(id);
         setValidBuilding(isValid);
@@ -30,7 +36,18 @@ export default function DataDescription() {
 
         const data = await getBuildingDataById(id);
 
+        if(!data){
+          return;
+        }
         setBuilding(data);
+        console.error(data)
+
+        const wikiArticleTitle = data[0]?.articleTitle?.value ?? null;
+
+        if(wikiArticleTitle){
+          const description = await getBuildingArticle(wikiArticleTitle);
+          setWikipediaData(description);
+        }
       } catch (err) {
         setError(err.message);
       } finally {
@@ -48,7 +65,7 @@ export default function DataDescription() {
     return <p>This QID does not correspond to a building</p>;
   }
 
-  const buildingDetails = building[0];
+  const buildingDetails = building?.[0];
 
   return (
     <>
@@ -64,7 +81,7 @@ export default function DataDescription() {
         </Link>
 
         {buildingDetails ? (
-          <Detail building={buildingDetails} />
+          <Detail building={buildingDetails} buildingArticle={wikipediaData} />
         ) : (
           <section className="not-found">
             <h1 className="page-title">Building not found</h1>

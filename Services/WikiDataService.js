@@ -26,12 +26,21 @@ export async function getBuildingDataById(qid) {
       ?date
       ?image
       ?coordinate
+      ?article
+      ?articleTitle
+      ?website
     WHERE {
       BIND(wd:${qid} AS ?building)
 
       OPTIONAL {
         ?building schema:description ?description.
         FILTER(LANG(?description) = "en")
+      }
+
+      OPTIONAL {
+        ?article schema:about ?building;
+        schema:isPartOf <https://en.wikipedia.org/>.
+        BIND(STRAFTER(STR(?article), "https://en.wikipedia.org/wiki/") AS ?articleTitle)
       }
 
       OPTIONAL { ?building wdt:P17 ?country. }
@@ -41,12 +50,12 @@ export async function getBuildingDataById(qid) {
       OPTIONAL { ?building wdt:P571 ?date. }
       OPTIONAL { ?building wdt:P18 ?image. }
       OPTIONAL { ?building wdt:P625 ?coordinate. }
+      OPTIONAL { ?building wdt:P856 ?website. }
 
       SERVICE wikibase:label {
         bd:serviceParam wikibase:language "en".
       }
-    }
-  `;
+    }`;
 
     const params = new URLSearchParams({
         query,
@@ -70,6 +79,43 @@ export async function getBuildingDataById(qid) {
 
     return data.results.bindings;
 
+
+}
+
+// wikidata can return the title of the corresponding wiki article for more details
+// this function gets the wiki article, if the wikidata mentions one
+export async function getBuildingArticle(title){
+
+    if(!title){
+        return null
+    }
+    
+
+    // Parameters for the Wikipedia API
+    const params = new URLSearchParams({
+        action: "query",
+        prop: "extracts",
+        titles: title,
+        explaintext: "1",
+        exchars: "100000", // limit chars, in case its super long
+        format: "json",
+        origin: "*"
+    });
+
+    const wikiArticleData = await fetch(
+        `${WIKIPEDIA_ENDPOINT}?${params.toString()}`
+    )
+
+    if(!wikiArticleData.ok){
+        throw new Error("Problem fetching wiki article data")
+    }
+
+    const data = await wikiArticleData.json();
+
+    const pages = data .query.pages;
+    const page = Object.values(pages)[0];
+
+    return page?.extract || null;
 
 }
 
