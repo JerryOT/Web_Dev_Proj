@@ -7,12 +7,17 @@ const links = [
   { to: '/', label: 'Home', end: true },
   { to: '/buildings', label: 'Browse Buildings' },
   { to: '/favorites', label: 'Favorited Buildings' },
-  { to: '/create-account', label: 'Create Account' },
 ];
 
 export default function SiteHeader() {
   const { user, loading, logout } = useAuth();
   const [logoutError, setLogoutError] = useState('');
+  const navLinks = [
+    ...links,
+    user
+      ? { to: '/account', label: 'My Account' }
+      : { to: '/create-account', label: 'Create Account' },
+  ];
 
   async function handleLogout() {
     setLogoutError('');
@@ -33,8 +38,8 @@ export default function SiteHeader() {
       </Link>
 
       <nav className="site-nav" aria-label="Primary">
-        {links.map((link) => (
-          <NavLink key={link.to} to={link.to}>
+        {navLinks.map((link) => (
+          <NavLink key={link.to} to={link.to} end={link.end}>
             {link.label}
           </NavLink>
         ))}
@@ -45,10 +50,10 @@ export default function SiteHeader() {
           <span className="auth-nav-user" role="status">Checking account...</span>
         ) : user ? (
           <>
-            <span className="auth-nav-user" title={user.email}>
+            <Link className="auth-nav-user" to="/account" title={`${user.email} — view your account`}>
               <UserRound size={16} aria-hidden="true" />
-              {user.email}
-            </span>
+              {user.displayName || user.email}
+            </Link>
             <button className="auth-nav-button" type="button" onClick={handleLogout}>
               Log out
             </button>

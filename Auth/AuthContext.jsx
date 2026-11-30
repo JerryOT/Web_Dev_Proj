@@ -1,18 +1,38 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import {
   createUserWithEmailAndPassword,
+  deleteUser,
+  EmailAuthProvider,
   onAuthStateChanged,
+  reauthenticateWithCredential,
   signInWithEmailAndPassword,
-  signOut
+  signOut,
+  updatePassword,
+  updateProfile
 } from '@firebase/auth';
-import { auth, isFirebaseConfigured } from '../Services/firebase';
+import { collection, deleteDoc, getDocs } from '@firebase/firestore';
+import { auth, db, isFirebaseConfigured } from '../Services/firebase';
 
 const AuthContext = createContext(null);
+
+function requireCurrentUser() {
+  if (!auth) throw new Error('Firebase is not configured.');
+  if (!auth.currentUser) throw new Error('You need to be logged in.');
+  return auth.currentUser;
+}
+
+
+function reauthenticate(currentUser, currentPassword) {
+  const credential = EmailAuthProvider.credential(currentUser.email, currentPassword);
+  return reauthenticateWithCredential(currentUser, credential);
+}
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [authError, setAuthError] = useState(null);
+  
+  const [, setProfileRevision] = useState(0);
 
   useEffect(() => {
     if (!auth) {
@@ -49,6 +69,30 @@ export function AuthProvider({ children }) {
     return signOut(auth);
   }
 
+  async function updateDisplayName(displayName) {
+    const currentUser = requireCurrentUser();
+    await updateProfile(currentUser, { displayName: displayName || null });
+    setProfileRevision((revision) => revision + 1);
+  }
+
+  async function changePassword(currentPassword, newPassword) {
+    const currentUser = requireCurrentUser();
+    await reauthenticate(currentUser, currentPassword);
+    await updatePassword(currentUser, newPassword);
+  }
+
+  async function deleteAccount(currentPassword) {
+    const currentUser = requireCurrentUser();
+    await reauthenticate(currentUser, currentPassword);
+
+    if (db) {
+      const favorites = await getDocs(collection(db, 'users', currentUser.uid, 'favorites'));
+      await Promise.all(favorites.docs.map((favorite) => deleteDoc(favorite.ref)));
+    }
+
+    await deleteUser(currentUser);
+  }
+
   return (
     <AuthContext.Provider
       value={{
@@ -58,7 +102,10 @@ export function AuthProvider({ children }) {
         isConfigured: isFirebaseConfigured,
         register,
         login,
-        logout
+        logout,
+        updateDisplayName,
+        changePassword,
+        deleteAccount
       }}
     >
       {children}
