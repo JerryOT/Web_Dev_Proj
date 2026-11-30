@@ -19,8 +19,10 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
       { path: 'buildings', element: <Datalist /> },
-      { path: 'buildings/:name', element: <DataDescription /> },
+      { path: 'buildings/:id', element: <DataDescription /> },
       { path: 'favorites', element: <Favorites /> },
+      { path: 'login', element: <AuthPage mode="login" /> },
+      { path: 'register', element: <AuthPage mode="register" /> },
       { path: '*', element: <NotFound /> },
       {
         path: 'create-account',
@@ -33,5 +35,7 @@ const router = createBrowserRouter([
 ]);
 
 createRoot(document.getElementById('root')).render(
-  <RouterProvider router={router} />
+  <AuthProvider>
+    <RouterProvider router={router} />
+  </AuthProvider>
 );

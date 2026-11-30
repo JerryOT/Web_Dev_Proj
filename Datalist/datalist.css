@@ -41,6 +41,25 @@
     min-width: 0;
 }
 
+.list-status {
+    padding: 32px;
+    color: var(--text-muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 14px;
+}
+
+.card-image-placeholder {
+    display: grid;
+    width: 100%;
+    height: 185px;
+    place-items: center;
+    color: var(--text-muted);
+    background: var(--surface-hover);
+    font-size: 12px;
+}
+
 
 
 
@@ -156,5 +175,374 @@
 
     .filter-sidebar {
         position: static;
+    }
+}
+
+.browse-page {
+    padding-top: 24px;
+}
+
+.browse-search-area {
+    margin-bottom: 32px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.search-bar-container {
+    width: 100%;
+    max-width: 1200px;
+    height: 54px;
+    gap: 12px;
+    margin: 0 auto;
+    padding: 5px 6px 5px 16px;
+    color: var(--text-muted);
+    background: var(--surface);
+    border: 1px solid #c9c9c5;
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+.search-bar-container input[type=search] {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    font-size: 14px;
+}
+
+.search-bar-container input[type=search]:focus {
+    border: 0;
+    box-shadow: none;
+    outline: none;
+}
+
+.search-bar-container:focus-within {
+    border-color: var(--text);
+    outline: 2px solid rgba(41, 41, 41, 0.1);
+}
+
+.search-submit {
+    flex: 0 0 auto;
+    min-width: 78px;
+    height: 40px;
+    padding: 0 14px;
+    color: #fff;
+    background: var(--text);
+    border: 0;
+    border-radius: 7px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.search-submit:hover {
+    background: #111;
+}
+
+.active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.active-filters-label {
+    margin-right: 2px;
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.filter-chip {
+    min-height: 32px;
+    padding: 0 12px;
+    color: #fff;
+    background: var(--text);
+    border: 1px solid var(--text);
+    border-radius: 999px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+}
+
+.filter-chip:hover {
+    background: #111;
+}
+
+.clear-filters-button {
+    min-height: 32px;
+    padding: 0 12px;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+}
+
+.clear-filters-button:hover {
+    background: var(--surface-hover);
+}
+
+.layout {
+    grid-template-columns: 246px minmax(0, 1fr);
+    gap: 40px;
+}
+
+.filter-sidebar {
+    top: 82px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+.sidebar-heading {
+    margin-bottom: 20px;
+}
+
+.sidebar-heading h2 {
+    font-size: 15px;
+}
+
+.sidebar-heading button {
+    padding: 4px;
+    font-size: 11px;
+}
+
+.section-heading {
+    width: 100%;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    text-align: left;
+}
+
+.section-heading:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+}
+
+.section-heading h3 {
+    font-size: 12px;
+}
+
+.filter-option {
+    font-size: 12px;
+}
+
+.filter-option input {
+    accent-color: var(--text);
+}
+
+.results-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.results-heading h2 {
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.results-heading p {
+    margin-top: 6px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.sort-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 10px;
+    color: var(--text-muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+.sort-control select {
+    max-width: 155px;
+    min-height: 36px;
+    color: var(--text);
+    background: transparent;
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+}
+
+.browse-page .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.browse-page .card {
+    border-radius: 14px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.browse-page .card img,
+.browse-page .card-image-placeholder {
+    height: 200px;
+}
+
+.browse-page .card-copy {
+    padding: 15px 18px 17px;
+}
+
+.browse-page .card-copy h3 {
+    overflow: hidden;
+    margin-bottom: 6px;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.browse-page .card-copy p {
+    overflow: hidden;
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.browse-page .favorite-button {
+    width: 38px;
+    height: 38px;
+}
+
+.list-status {
+    margin-bottom: 28px;
+    border-radius: 12px;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 42px;
+}
+
+.pagination button {
+    min-width: 38px;
+    height: 38px;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+}
+
+.pagination button:hover:not(:disabled) {
+    border-color: var(--text);
+}
+
+.pagination button[aria-current="page"] {
+    color: #fff;
+    background: var(--text);
+    border-color: var(--text);
+}
+
+.pagination button:disabled {
+    color: #aaa;
+    cursor: not-allowed;
+}
+
+@media (max-width: 1000px) {
+    .layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .browse-page .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-sidebar {
+        position: static;
+    }
+}
+
+@media (max-width: 560px) {
+    .browse-page {
+        padding-top: 20px;
+    }
+
+    .browse-search-area {
+        margin-bottom: 24px;
+        padding-bottom: 18px;
+    }
+
+    .search-bar-container {
+        height: 48px;
+        padding-left: 12px;
+        gap: 8px;
+    }
+
+    .search-submit {
+        min-width: 64px;
+        height: 36px;
+        padding: 0 10px;
+    }
+
+    .active-filters {
+        gap: 6px;
+    }
+
+    .layout {
+        gap: 22px;
+    }
+
+    .filter-sidebar {
+        padding: 16px;
+    }
+
+    .results-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .results-heading h2 {
+        font-size: 24px;
+    }
+
+    .browse-page .card-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .browse-page .card img,
+    .browse-page .card-image-placeholder {
+        height: 210px;
+    }
+
+    .pagination {
+        gap: 5px;
+        margin-top: 28px;
+    }
+
+    .pagination button {
+        min-width: 34px;
+        height: 34px;
     }
 }

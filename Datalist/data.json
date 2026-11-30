@@ -1,41 +1,48 @@
 [
     {
         "name": "Chester Cathedral",
+        "wikidataId": "Q2559480",
         "location": "Chester, England",
         "year": "1092",
         "image": "/Background/Chester_Cathedral.jpg"
     },
     {
         "name": "Castle Arundel",
+        "wikidataId": "Q716667",
         "location": "Arundel, England",
         "year": "1067",
         "image": "/Background/Castle_Arundel_Aerial_Pano.jpg"
     },
     {
         "name": "Roman Colosseum",
+        "wikidataId": "Q10285",
         "location": "Rome, Italy",
         "year": "80",
         "image": "/Images/Colosseum-Rome-Italy.webp" },
     {
         "name": "Leaning Tower of Pisa",
+        "wikidataId": "Q39054",
         "location": "Pisa, Italy",
         "year": "1173",
         "image": "/Images/leaning-tower-pisa.webp"
     },
     {
         "name": "Neuschwanstein Castle", 
+        "wikidataId": "Q4152",
         "location": "Bavaria, Germany",
         "year": "1869",
         "image": "/Images/Neuschwanstein-castle.jpg"
     },
     {
         "name": "Notre Dame Cathedral",
+        "wikidataId": "Q2981",
         "location": "Paris, France",
         "year": "324",
         "image": "/Images/notre-dame.webp"
     },
     {
         "name": "Taj Mahal",
+        "wikidataId": "Q9141",
         "location": "Agra, India",
         "year": "1632",
         "image": "/Images/taj-mahal.jpg"
