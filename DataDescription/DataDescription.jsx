@@ -46,18 +46,35 @@ export default function DataDescription() {
   }, [id]);
 
   if (loading) {
-    return <main className="page description-page"><p>Loading building...</p></main>;
+    return (
+      <main className="page description-page">
+        <section className="detail-state" role="status">
+          <p>Loading building details...</p>
+        </section>
+      </main>
+    );
   }
 
   if (error) {
-    return <main className="page description-page"><p role="alert">{error}</p></main>;
+    return (
+      <main className="page description-page">
+        <section className="detail-state" role="alert">
+          <h1>Couldn’t load this building</h1>
+          <p>{error}</p>
+          <Link className="button button-secondary" to="/buildings">Back to exploring</Link>
+        </section>
+      </main>
+    );
   }
 
   if (!validBuilding) {
     return (
       <main className="page description-page">
-        <p>This QID does not correspond to a building</p>
-        <Link to="/buildings" className="back-link">Browse buildings</Link>
+        <section className="detail-state">
+          <h1>Building not found</h1>
+          <p>This identifier doesn’t match a building in the collection.</p>
+          <Link to="/buildings" className="button button-primary">Browse buildings</Link>
+        </section>
       </main>
     );
   }
@@ -76,10 +93,10 @@ export default function DataDescription() {
         <Detail key={id} building={buildingDetails} wikidataId={id} />
       ) : (
         <main className="page description-page">
-          <Link to="/buildings" className="back-link">← Browse other buildings</Link>
-          <section className="not-found">
+          <section className="detail-state">
             <h1 className="page-title">Building not found</h1>
-            <p>Couldn't find this in data set</p>
+            <p>We couldn’t find this building in the collection.</p>
+            <Link to="/buildings" className="button button-primary">Browse buildings</Link>
           </section>
         </main>
       )}

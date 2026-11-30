@@ -22,6 +22,22 @@ function getAuthErrorMessage(error) {
     `Firebase returned an unexpected error (${error?.code || 'unknown'}). Check the Firebase settings and try again.`;
 }
 
+function AuthWelcome() {
+  return (
+    <aside className="auth-welcome">
+      <p className="auth-eyebrow">Historical Buildings Explorer</p>
+      <div>
+        <h2>Every landmark has a story.</h2>
+        <p>
+          Discover remarkable places, save the buildings that interest you, and
+          come back to them anytime.
+        </p>
+      </div>
+      <p className="auth-welcome-note">Explore history at your own pace.</p>
+    </aside>
+  );
+}
+
 export default function AuthPage({ mode }) {
   const isRegister = mode === 'register';
   const navigate = useNavigate();
@@ -65,23 +81,26 @@ export default function AuthPage({ mode }) {
   if (!isConfigured) {
     return (
       <main className="page auth-page">
-        <section className="auth-card">
-          <h1 className="page-title">
-            {isRegister ? 'Create your account' : 'Log in'}
-          </h1>
-          <p className="auth-setup-notice" role="status">
-            Firebase is not configured yet. Add your Firebase web app settings to
-            <code> .env.local </code>
-            using <code>.env.example</code>, then restart the development server.
-          </p>
-        </section>
+        <div className="auth-shell">
+          <AuthWelcome />
+          <section className="auth-card">
+            <h1 className="page-title">
+              {isRegister ? 'Create your account' : 'Log in'}
+            </h1>
+            <p className="auth-setup-notice" role="status">
+              Firebase is not configured yet. Add your Firebase web app settings to
+              <code> .env.local </code>
+              using <code>.env.example</code>, then restart the development server.
+            </p>
+          </section>
+        </div>
       </main>
     );
   }
 
   if (loading || user) {
     return (
-      <main className="page auth-page">
+      <main className="page auth-page auth-loading">
         <p role="status">Checking your account...</p>
       </main>
     );
@@ -89,76 +108,78 @@ export default function AuthPage({ mode }) {
 
   return (
     <main className="page auth-page">
-      <section className="auth-card">
-        <p className="auth-eyebrow">Historical Buildings Explorer</p>
-        <h1 className="page-title">
-          {isRegister ? 'Create your account' : 'Welcome back'}
-        </h1>
-        <p className="auth-intro">
-          {isRegister
-            ? 'Create an account to get started.'
-            : 'Log in to your account.'}
-        </p>
-
-        {(errorMessage || authError) && (
-          <p className="auth-error" role="alert">
-            {errorMessage || getAuthErrorMessage(authError)}
+      <div className="auth-shell">
+        <AuthWelcome />
+        <section className="auth-card">
+          <h1 className="page-title">
+            {isRegister ? 'Create your account' : 'Welcome back'}
+          </h1>
+          <p className="auth-intro">
+            {isRegister
+              ? 'Create an account to get started.'
+              : 'Log in to your account.'}
           </p>
-        )}
 
-        <form className="auth-form" onSubmit={handleSubmit}>
-          <label htmlFor="auth-email">Email</label>
-          <input
-            id="auth-email"
-            type="email"
-            autoComplete="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            required
-          />
-
-          <label htmlFor="auth-password">Password</label>
-          <input
-            id="auth-password"
-            type="password"
-            autoComplete={isRegister ? 'new-password' : 'current-password'}
-            minLength={6}
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            required
-          />
-
-          {isRegister && (
-            <>
-              <label htmlFor="auth-confirm-password">Confirm password</label>
-              <input
-                id="auth-confirm-password"
-                type="password"
-                autoComplete="new-password"
-                minLength={6}
-                value={confirmPassword}
-                onChange={(event) => setConfirmPassword(event.target.value)}
-                required
-              />
-            </>
+          {(errorMessage || authError) && (
+            <p className="auth-error" role="alert">
+              {errorMessage || getAuthErrorMessage(authError)}
+            </p>
           )}
 
-          <button className="button button-primary auth-submit" type="submit" disabled={submitting}>
-            {submitting
-              ? 'Please wait...'
-              : isRegister
-                ? 'Create account'
-                : 'Log in'}
-          </button>
-        </form>
+          <form className="auth-form" onSubmit={handleSubmit}>
+            <label htmlFor="auth-email">Email</label>
+            <input
+              id="auth-email"
+              type="email"
+              autoComplete="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              required
+            />
 
-        <p className="auth-switch">
-          {isRegister ? 'Already have an account?' : 'New to the explorer?'}{' '}
-          <Link to={isRegister ? '/login' : '/register'}>
-            {isRegister ? 'Log in' : 'Create an account'}
-          </Link>
-        </p>
-      </section>
+            <label htmlFor="auth-password">Password</label>
+            <input
+              id="auth-password"
+              type="password"
+              autoComplete={isRegister ? 'new-password' : 'current-password'}
+              minLength={6}
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              required
+            />
+
+            {isRegister && (
+              <>
+                <label htmlFor="auth-confirm-password">Confirm password</label>
+                <input
+                  id="auth-confirm-password"
+                  type="password"
+                  autoComplete="new-password"
+                  minLength={6}
+                  value={confirmPassword}
+                  onChange={(event) => setConfirmPassword(event.target.value)}
+                  required
+                />
+              </>
+            )}
+
+            <button className="button button-primary auth-submit" type="submit" disabled={submitting}>
+              {submitting
+                ? 'Please wait...'
+                : isRegister
+                  ? 'Create account'
+                  : 'Log in'}
+            </button>
+          </form>
+
+          <p className="auth-switch">
+            {isRegister ? 'Already have an account?' : 'New to the explorer?'}{' '}
+            <Link to={isRegister ? '/login' : '/register'}>
+              {isRegister ? 'Log in' : 'Create an account'}
+            </Link>
+          </p>
+        </section>
+      </div>
     </main>
   );
 }

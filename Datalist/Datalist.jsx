@@ -127,17 +127,41 @@ export default function Datalist() {
     <>
       <title>Browse | Historical Buildings Explorer</title>
 
-      <main className="page">
-        <div className="page-header">
-          <div>
-              <h1 className="page-title">Browse Buildings</h1>
-          </div>
-
-          <SearchBar
-              query={query}
-              onQueryChange={setQuery}
-          />
-        </div>
+      <main className="page browse-page">
+        <h1 className="sr-only">Browse historical buildings</h1>
+        <section className="browse-search-area" aria-label="Search and active filters">
+          <SearchBar query={query} onQueryChange={setQuery} />
+          {(selectedCountries.length > 0 || selectedPeriods.length > 0) && (
+            <div className="active-filters">
+              <span className="active-filters-label">Active filters:</span>
+              {selectedCountries.map((country) => (
+                <button
+                  className="filter-chip"
+                  key={country}
+                  type="button"
+                  onClick={() => toggleCountry(country)}
+                  aria-label={`Remove ${country} country filter`}
+                >
+                  {country}<span aria-hidden="true"> ×</span>
+                </button>
+              ))}
+              {selectedPeriods.map((period) => (
+                <button
+                  className="filter-chip"
+                  key={period}
+                  type="button"
+                  onClick={() => togglePeriod(period)}
+                  aria-label={`Remove ${period} period filter`}
+                >
+                  {period}<span aria-hidden="true"> ×</span>
+                </button>
+              ))}
+              <button className="clear-filters-button" type="button" onClick={resetFilters}>
+                Clear all
+              </button>
+            </div>
+          )}
+        </section>
 
         {loading ? (
           <p className="list-status" role="status">Loading buildings from Wikidata...</p>
@@ -162,6 +186,7 @@ export default function Datalist() {
                 selectedCountries={selectedCountries}
                 selectedPeriods={selectedPeriods}
                 sortBy={sortBy}
+                onSortChange={setSortBy}
                 favorites={favorites}
                 onToggleFavorite={toggleFavorite}
               />
