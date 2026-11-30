@@ -1,0 +1,32 @@
+import React from 'react';
+import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
+import 'leaflet/dist/leaflet.css';
+
+export default function renderMap({ position, buildingName}) {
+
+    // position comes as a string looking like Point(x, y) so I remove Point( and ) to get just the numbers
+    // then split on space and map them to numbers
+    const [longitude, latitude] = position.slice(6,-1).split(' ').map(Number)
+    // for some reason the map and api return/take these positions in different orders so need to reverse it
+    const coordinates = [latitude, longitude]
+    return (
+        <MapContainer
+            center={coordinates}
+            zoom={12}
+            style={{ height: '250px', width: '100%', zIndex: 1 }}
+            
+
+        >
+
+            <TileLayer
+                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+            />
+
+            <Marker position={coordinates}>
+                <Popup>
+                    {buildingName}
+                </Popup>
+            </Marker>
+        </MapContainer>
+    );
+}

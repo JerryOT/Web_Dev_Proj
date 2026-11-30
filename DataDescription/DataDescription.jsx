@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router';
 import { useState, useEffect } from 'react';
-import { getBuildingDataById, isBuilding } from '../Services/WikiDataService';
+import { getBuildingDataById, isBuilding, getBuildingArticle } from '../Services/WikiDataService';
 import Detail from './Detail';
 import './datadescription.css';
 
@@ -8,6 +8,7 @@ import './datadescription.css';
 export default function DataDescription() {
   const { id } = useParams();
   const [building, setBuilding] = useState(null);
+  const [wikipediaData, setWikipediaData] = useState(null)
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [validBuilding, setValidBuilding] = useState(false);
@@ -20,6 +21,8 @@ export default function DataDescription() {
       setError(null);
       setBuilding(null);
       setValidBuilding(false);
+      setWikipediaData(null);
+
 
       try {
         const isValid = await isBuilding(id);
@@ -32,6 +35,16 @@ export default function DataDescription() {
 
         const buildingData = await getBuildingDataById(id);
         if (!cancelled) setBuilding(buildingData);
+
+        console.error(buildingData)
+
+        const wikiArticleTitle = buildingData[0]?.articleTitle?.value ?? null;
+
+        if(wikiArticleTitle){
+          const description = await getBuildingArticle(wikiArticleTitle);
+          setWikipediaData(description);
+        }
+
       } catch (err) {
         if (!cancelled) setError(err.message);
       } finally {
@@ -90,7 +103,7 @@ export default function DataDescription() {
       </title>
 
       {buildingDetails ? (
-        <Detail key={id} building={buildingDetails} wikidataId={id} />
+        <Detail key={id} building={buildingDetails} wikidataId={id} buildingArticle = {wikipediaData} />
       ) : (
         <main className="page description-page">
           <section className="detail-state">
