@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
+import Map from './Map'
 import {
   Bookmark,
   CalendarDays,
@@ -28,7 +29,7 @@ function formatYear(date) {
   return numericYear < 0 ? `${Math.abs(numericYear)} BCE` : String(numericYear);
 }
 
-export default function BuildingDetail({ building, wikidataId }) {
+export default function BuildingDetail({ building, wikidataId, buildingArticle }) {
   const name = building.buildingLabel?.value || 'Untitled building';
   const location = [
     building.locationLabel?.value,
@@ -37,15 +38,6 @@ export default function BuildingDetail({ building, wikidataId }) {
   const year = formatYear(building.date?.value);
   const image = building.image?.value;
   const description = building.description?.value;
-  const coordinateMatch = building.coordinate?.value?.match(
-    /^Point\(([-\d.]+)\s+([-\d.]+)\)$/
-  );
-  const longitude = coordinateMatch?.[1];
-  const latitude = coordinateMatch?.[2];
-  const osmUrl = longitude && latitude
-    ? `https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=15/${latitude}/${longitude}`
-    : null;
-
   const [isSaved, setIsSaved] = useState(() =>
     readFavorites().some((entry) => entry.wikidataId === wikidataId || entry.name === name)
   );
@@ -152,6 +144,13 @@ export default function BuildingDetail({ building, wikidataId }) {
             </p>
           </section>
 
+          <section className="detail-section">
+            <h2>More Details</h2>
+            <p>
+              { buildingArticle || 'No description is available for this building yet.'}
+            </p>
+          </section>
+
           {year !== 'Unknown' && (
             <section className="detail-section building-history">
               <h2>Historical record</h2>
@@ -170,28 +169,23 @@ export default function BuildingDetail({ building, wikidataId }) {
           <section className="detail-side-card">
             <h2>Location</h2>
             <div className="location-preview">
-              <MapPin size={23} aria-hidden="true" />
-              <span>{location || 'Location not listed'}</span>
+              <Map 
+                position={building.coordinate.value}
+                buildingName = {building.buildingLabel.value}>
+              </Map>
             </div>
-            {osmUrl ? (
-              <a className="detail-external-link" href={osmUrl} target="_blank" rel="noreferrer">
-                View map <ExternalLink size={14} aria-hidden="true" />
-              </a>
-            ) : (
-              <p className="location-unavailable">Map coordinates are not available.</p>
-            )}
           </section>
 
           <section className="detail-side-card source-card">
-            <h2>Building record</h2>
-            <p>Explore the source record for more information about this building.</p>
+            <h2>Not What You're Looking For?</h2>
+            <p>Check out this buildings webpage for additional details</p>
             <a
               className="detail-external-link"
-              href={`https://www.wikidata.org/wiki/${wikidataId}`}
+              href={building.website.value || "No site found"}
               target="_blank"
               rel="noreferrer"
             >
-              View Wikidata record <ExternalLink size={14} aria-hidden="true" />
+              View this buildings page <ExternalLink size={14} aria-hidden="true" />
             </a>
           </section>
         </aside>
