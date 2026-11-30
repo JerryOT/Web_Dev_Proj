@@ -5,6 +5,7 @@ import UpdateList from './UpdateList';
 import Sidebar from './Sidebar';
 import { getBuildings } from '../Services/WikiDataService';
 import './datalist.css';
+import useFavorites from '../Shared/useFavorites';
 
 const periods = [
   'Before 1200',
@@ -30,6 +31,7 @@ export default function Datalist() {
   const [selectedCountries, setSelectedCountries] = useState([]);
   const [selectedPeriods, setSelectedPeriods] = useState([]);
   const [sortBy, setSortBy] = useState('name-asc');
+  const {favorites, toggleFavorite } = useFavorites();
 
   useEffect(() => {
     let cancelled = false;
@@ -94,35 +96,6 @@ export default function Datalist() {
     setSelectedCountries([]);
     setSelectedPeriods([]);
   }
-
-  const [favorites, setFavorites] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem('favorites')) || [];
-    } catch {
-      return [];
-    }
-  });
-
-  useEffect(() => {
-    localStorage.setItem('favorites', JSON.stringify(favorites));
-  }, [favorites]);
-
-  function toggleFavorite(building) {
-    setFavorites((previous) => {
-      const alreadyFavorite = previous.some(
-        (item) => item.wikidataId === building.wikidataId || item.name === building.name
-      );
-
-      if (alreadyFavorite) {
-        return previous.filter(
-          (item) => item.wikidataId !== building.wikidataId && item.name !== building.name
-        );
-      }
-
-      return [...previous, building];
-    });
-  }
-
   return (
     <>
       <title>Browse | Historical Buildings Explorer</title>
