@@ -56,7 +56,6 @@ export default function SiteHeader() {
         ) : (
           <>
             <NavLink className="site-login-link" to="/login">Log in</NavLink>
-            <NavLink className="site-join-link" to="/register">Create account</NavLink>
           </>
         )}
       </div>

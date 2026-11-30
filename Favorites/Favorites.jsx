@@ -1,8 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Bookmark, Search } from 'lucide-react';
 import { Link } from 'react-router';
-import data from '../Datalist/data.json';
 import './favorites.css';
+import useFavorites from '../Shared/useFavorites';
 
 function getSavedYear(entry) {
   const value = String(entry.year ?? '').trim();
@@ -20,24 +20,9 @@ function hasYear(entry) {
 }
 
 export default function Favorites() {
-  const [favorites, setFavorites] = useState(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem('favorites')) || [];
-      return Array.isArray(saved) ? saved : [];
-    } catch {
-      return [];
-    }
-  });
+  const { favorites, removeFavorite, loading, isLoggedIn } = useFavorites();
   const [query, setQuery] = useState('');
   const [sortBy, setSortBy] = useState('name-asc');
-
-  useEffect(() => {
-    localStorage.setItem('favorites', JSON.stringify(favorites));
-  }, [favorites]);
-
-  function removeFavorite(name) {
-    setFavorites((previous) => previous.filter((b) => b.name !== name));
-  }
 
   const searchTerm = query.trim().toLowerCase();
   const visibleFavorites = favorites
@@ -62,6 +47,27 @@ export default function Favorites() {
 
   const locationCount = new Set(favorites.map((entry) => entry.location).filter(Boolean)).size;
   const datedCount = favorites.filter(hasYear).length;
+
+  if (loading) {
+  return (
+    <main className="page saved-page">
+      <p className="list-status" role="status">Loading your saved buildings...</p>
+    </main>
+  );
+}
+
+if (!isLoggedIn) {
+  return (
+    <main className="page saved-page">
+      <div className="saved-empty-state">
+        <Bookmark size={24} aria-hidden="true" />
+        <h3>Log in to see your saved buildings</h3>
+        <p>Saved buildings are kept with your account.</p>
+        <Link className="button button-primary" to="/login">Log in</Link>
+      </div>
+    </main>
+  );
+}
 
   return (
     <>
@@ -157,39 +163,34 @@ export default function Favorites() {
                   </div>
                 ) : (
                   <div className="card-grid saved-card-grid">
-                    {visibleFavorites.map((entry) => {
-                      const wikidataId = data.find((building) => building.name === entry.name)?.wikidataId
-                        ?? entry.wikidataId;
-
-                      return (
-                        <div key={entry.wikidataId ?? entry.name} className="card">
-                          <button
-                            className="favorite-button active"
-                            type="button"
-                            onClick={() => removeFavorite(entry.name)}
-                            aria-label={`Remove ${entry.name} from saved buildings`}
-                          >
-                            <Bookmark size={17} fill="currentColor" aria-hidden="true" />
-                          </button>
-                          <Link className="card-link" to={`/buildings/${wikidataId}`}>
-                            {entry.image ? (
-                              <img src={entry.image} alt={entry.name} />
-                            ) : (
-                              <div className="card-image-placeholder" role="img" aria-label={`No image for ${entry.name}`}>
-                                No image available
-                              </div>
-                            )}
-                            <div className="card-copy">
-                              <div className="saved-card-title">
-                                <h3>{entry.name}</h3>
-                                <span>{entry.year || ''}</span>
-                              </div>
-                              <p>{entry.location || 'Location not listed'}</p>
+                    {visibleFavorites.map((entry) => (
+                      <div key={entry.wikidataId} className="card">
+                        <button
+                          className="favorite-button active"
+                          type="button"
+                          onClick={() => removeFavorite(entry.wikidataId)}
+                          aria-label={`Remove ${entry.name} from saved buildings`}
+                        >
+                          <Bookmark size={17} fill="currentColor" aria-hidden="true" />
+                        </button>
+                        <Link className="card-link" to={`/buildings/${entry.wikidataId}`}>
+                          {entry.image ? (
+                            <img src={entry.image} alt={entry.name} />
+                          ) : (
+                            <div className="card-image-placeholder" role="img" aria-label={`No image for ${entry.name}`}>
+                              No image available
                             </div>
-                          </Link>
-                        </div>
-                      );
-                    })}
+                          )}
+                          <div className="card-copy">
+                            <div className="saved-card-title">
+                              <h3>{entry.name}</h3>
+                              <span>{entry.year || ''}</span>
+                            </div>
+                            <p>{entry.location || 'Location not listed'}</p>
+                          </div>
+                        </Link>
+                      </div>
+                    ))}
                   </div>
                 )}
             </section>
