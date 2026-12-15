@@ -254,13 +254,13 @@ export async function getBuildingArticle(title){
         `${WIKIPEDIA_ENDPOINT}?${params.toString()}`
     )
 
-    if(!wikiArticleData.ok){        
+    if(!wikiArticleData.ok){
         throw new Error("Problem fetching wiki article data")
     }
 
     const data = await wikiArticleData.json();
 
-    const pages = data.query.pages;
+    const pages = data .query.pages;
     const page = Object.values(pages)[0];
 
     return page?.extract || null;

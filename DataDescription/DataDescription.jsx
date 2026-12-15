@@ -1,7 +1,6 @@
 import { Link, useParams } from 'react-router';
 import { useState, useEffect } from 'react';
 import { getBuildingDataById, isBuilding, getBuildingArticle } from '../Services/WikiDataService';
-import {getSketchfabModels} from '../Services/sketchfabservice';
 import Detail from './Detail';
 import './datadescription.css';
 
@@ -13,7 +12,6 @@ export default function DataDescription() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [validBuilding, setValidBuilding] = useState(false);
-  const [sketchfabModelId, setSketchfabModelId] = useState(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -38,21 +36,13 @@ export default function DataDescription() {
         const buildingData = await getBuildingDataById(id);
         if (!cancelled) setBuilding(buildingData);
 
-        const wikiArticleTitle = buildingData[0]?.articleTitle?.value ?? null;
-        const modelSearchName = buildingData[0]?.buildingLabel?.value ?? null;
+        console.error(buildingData)
 
+        const wikiArticleTitle = buildingData[0]?.articleTitle?.value ?? null;
 
         if(wikiArticleTitle){
           const description = await getBuildingArticle(wikiArticleTitle);
           setWikipediaData(description);
-        }
-
-        if(modelSearchName){
-          const models = await getSketchfabModels(modelSearchName);
-          if(models.length > 0){
-            const sketchfabModelId = models[0].uid;
-            setSketchfabModelId(sketchfabModelId);
-          }
         }
 
       } catch (err) {
@@ -113,7 +103,7 @@ export default function DataDescription() {
       </title>
 
       {buildingDetails ? (
-        <Detail key={id} building={buildingDetails} wikidataId={id} buildingArticle = {wikipediaData} sketchfabModelId = {sketchfabModelId} />
+        <Detail key={id} building={buildingDetails} wikidataId={id} buildingArticle = {wikipediaData} />
       ) : (
         <main className="page description-page">
           <section className="detail-state">
