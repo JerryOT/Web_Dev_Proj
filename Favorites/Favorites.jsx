@@ -3,6 +3,7 @@ import { Bookmark, Search } from 'lucide-react';
 import { Link } from 'react-router';
 import './favorites.css';
 import useFavorites from '../Shared/useFavorites';
+import FavoriteButton from '../Shared/FavoriteButton';
 
 function getSavedYear(entry) {
   const value = String(entry.year ?? '').trim();
@@ -165,14 +166,12 @@ if (!isLoggedIn) {
                   <div className="card-grid saved-card-grid">
                     {visibleFavorites.map((entry) => (
                       <div key={entry.wikidataId} className="card">
-                        <button
-                          className="favorite-button active"
-                          type="button"
-                          onClick={() => removeFavorite(entry.wikidataId)}
-                          aria-label={`Remove ${entry.name} from saved buildings`}
-                        >
-                          <Bookmark size={17} fill="currentColor" aria-hidden="true" />
-                        </button>
+                        <FavoriteButton
+                          isFavorite
+                          iconSize={17}
+                          label={`Remove ${entry.name} from saved buildings`}
+                          onToggle={() => removeFavorite(entry.wikidataId)}
+                        />
                         <Link className="card-link" to={`/buildings/${entry.wikidataId}`}>
                           {entry.image ? (
                             <img src={entry.image} alt={entry.name} />

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Bookmark } from 'lucide-react';
 import { Link } from 'react-router';
+import FavoriteButton from '../Shared/FavoriteButton';
 
 function getConstructionYear(entry) {
   return Number.isFinite(entry.year) ? entry.year : null;
@@ -106,15 +106,11 @@ export default function UpdateList({
 
             return (
               <div className="card" key={entry.wikidataId}>
-                <button
-                  className={`favorite-button${isFavorite ? ' active' : ''}`}
-                  type="button"
-                  aria-label={`${isFavorite ? 'Remove' : 'Add'} ${entry.name} ${isFavorite ? 'from' : 'to'} saved buildings`}
-                  aria-pressed={isFavorite}
-                  onClick={() => onToggleFavorite(entry)}
-                >
-                  <Bookmark size={18} fill={isFavorite ? 'currentColor' : 'none'} />
-                </button>
+                <FavoriteButton
+                  isFavorite={isFavorite}
+                  label={`${isFavorite ? 'Remove' : 'Add'} ${entry.name} ${isFavorite ? 'from' : 'to'} saved buildings`}
+                  onToggle={() => onToggleFavorite(entry)}
+                />
                 <Link className="card-link" to={`/buildings/${entry.wikidataId}`}>
                   {entry.image ? (
                     <img src={entry.image} alt={entry.name} />

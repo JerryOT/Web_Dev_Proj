@@ -14,6 +14,7 @@
     --border: #dededb;
     --text: #292929;
     --text-muted: #6b6b66;
+    --favorite-accent: #c9a13b;
     --radius: 12px;
     --page-padding: clamp(20px, 4.1vw, 56px);
 }
@@ -291,7 +292,7 @@ button:focus-visible {
     border: 1px solid #e0e0e0;
     border-radius: 50%;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s;
 }
 
 .favorite-button:hover,
@@ -303,6 +304,29 @@ button:focus-visible {
 .favorite-button.active {
     color: #fff;
     background-color: var(--text);
+}
+
+.favorite-icon {
+    position: relative;
+    display: inline-flex;
+}
+
+.favorite-burst-ring {
+    position: absolute;
+    inset: -10px;
+    border: 2px solid var(--favorite-accent);
+    border-radius: 50%;
+}
+
+.favorite-burst-spark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    margin: -2.5px;
+    border-radius: 50%;
+    background-color: var(--favorite-accent);
 }
 
 .empty-state {

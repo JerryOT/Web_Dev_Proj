@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import Map from './Map'
+import FavoriteButton from '../Shared/FavoriteButton';
 import {
-  Bookmark,
   CalendarDays,
   ExternalLink,
   Landmark,
@@ -110,15 +110,14 @@ export default function BuildingDetail({ building, wikidataId, buildingArticle }
           )}
           <h1 className="page-title">{name}</h1>
         </div>
-        <button
-          className={`save-building-button${isSaved ? ' is-saved' : ''}`}
-          type="button"
-          aria-pressed={isSaved}
-          onClick={toggleSaved}
+        <FavoriteButton
+          className="save-building-button"
+          isFavorite={isSaved}
+          onToggle={toggleSaved}
+          iconSize={16}
         >
-          <Bookmark size={16} fill={isSaved ? 'currentColor' : 'none'} aria-hidden="true" />
           {isSaved ? 'Saved' : 'Save building'}
-        </button>
+        </FavoriteButton>
       </section>
 
       <dl className="building-fact-grid" aria-label="Building facts">
