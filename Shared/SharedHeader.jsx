@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router';
+import { motion, useReducedMotion } from 'motion/react';
 import { Landmark, UserRound } from 'lucide-react';
 import { useAuth } from '../Auth/AuthContext';
 
@@ -12,6 +13,7 @@ const links = [
 export default function SiteHeader() {
   const { user, loading, logout } = useAuth();
   const [logoutError, setLogoutError] = useState('');
+  const reduceMotion = useReducedMotion();
   const navLinks = [
     ...links,
     user
@@ -40,7 +42,25 @@ export default function SiteHeader() {
       <nav className="site-nav" aria-label="Primary">
         {navLinks.map((link) => (
           <NavLink key={link.to} to={link.to} end={link.end}>
-            {link.label}
+            {({ isActive }) => (
+              <>
+                <motion.span
+                  initial={false}
+                  animate={{ y: isActive && !reduceMotion ? [6, 0] : 0 }}
+                  transition={{ type: 'spring', stiffness: 400, damping: 15 }}
+                >
+                  {link.label}
+                </motion.span>
+                {isActive && (
+                  <motion.span
+                    layout="x"
+                    layoutId="nav-underline"
+                    className="site-nav-underline"
+                    transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 500, damping: 40 }}
+                  />
+                )}
+              </>
+            )}
           </NavLink>
         ))}
       </nav>

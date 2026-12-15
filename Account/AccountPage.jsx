@@ -12,6 +12,7 @@ import {
 
 import { useAuth } from '../Auth/AuthContext';
 import useFavorites from '../Shared/useFavorites';
+import ShineButton from '../Shared/ShineButton';
 import './account-page.css';
 
 const RECENT_LIMIT = 4;
@@ -106,9 +107,9 @@ function ProfileForm({ user }) {
         <FormMessage message={message} />
 
         <div className="settings-actions">
-          <button className="button button-primary" type="submit" disabled={saving || unchanged}>
+          <ShineButton className="button-primary" type="submit" disabled={saving || unchanged}>
             {saving ? 'Saving...' : 'Save changes'}
-          </button>
+          </ShineButton>
         </div>
       </form>
     </section>
@@ -196,9 +197,9 @@ function PasswordForm() {
         <FormMessage message={message} />
 
         <div className="settings-actions">
-          <button className="button button-primary" type="submit" disabled={saving}>
+          <ShineButton className="button-primary" type="submit" disabled={saving}>
             {saving ? 'Updating...' : 'Update password'}
-          </button>
+          </ShineButton>
         </div>
       </form>
     </section>
@@ -259,24 +260,24 @@ function DeleteAccountPanel({ onDeleted }) {
           <FormMessage message={message} />
 
           <div className="settings-actions">
-            <button className="button button-danger" type="submit" disabled={deleting}>
+            <ShineButton className="button-danger" type="submit" disabled={deleting}>
               {deleting ? 'Deleting...' : 'Permanently delete'}
-            </button>
-            <button
-              className="button button-secondary"
+            </ShineButton>
+            <ShineButton
+              className="button-secondary"
               type="button"
               onClick={handleCancel}
               disabled={deleting}
             >
               Cancel
-            </button>
+            </ShineButton>
           </div>
         </form>
       ) : (
         <div className="settings-actions">
-          <button className="button button-danger-outline" type="button" onClick={() => setOpen(true)}>
+          <ShineButton className="button-danger-outline" type="button" onClick={() => setOpen(true)}>
             Delete my account
-          </button>
+          </ShineButton>
         </div>
       )}
     </section>
@@ -361,8 +362,8 @@ export default function AccountPage() {
             <h1>Log in to see your account</h1>
             <p>Manage your profile, password, and saved buildings in one place.</p>
             <div className="settings-actions">
-              <Link className="button button-primary" to="/login">Log in</Link>
-              <Link className="button button-secondary" to="/register">Create an account</Link>
+              <ShineButton className="button-primary" to="/login">Log in</ShineButton>
+              <ShineButton className="button-secondary" to="/register">Create an account</ShineButton>
             </div>
           </div>
         </main>
@@ -420,10 +421,10 @@ export default function AccountPage() {
               <p className="account-muted">
                 Last signed in {formatDate(user.metadata?.lastSignInTime)}.
               </p>
-              <button className="button button-secondary account-signout" type="button" onClick={handleLogout}>
+              <ShineButton className="button-secondary account-signout" type="button" onClick={handleLogout}>
                 <LogOut size={15} aria-hidden="true" />
                 Log out
-              </button>
+              </ShineButton>
               {logoutError && <p className="settings-message is-error" role="alert">{logoutError}</p>}
             </section>
 

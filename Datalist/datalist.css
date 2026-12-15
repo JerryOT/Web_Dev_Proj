@@ -154,10 +154,28 @@
 }
 
 .filter-option input {
+    position: absolute;
+    opacity: 0;
+}
+
+.filter-check {
+    flex: none;
     width: 15px;
     height: 15px;
-    accent-color: var(--theme-color-strong);
-    cursor: pointer;
+    color: #fff;
+    border: 1px solid var(--text-muted);
+    border-radius: 4px;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.filter-option input:checked + .filter-check {
+    background-color: var(--text);
+    border-color: var(--text);
+}
+
+.filter-option input:focus-visible + .filter-check {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
 }
 
 .filter-option small {
@@ -332,10 +350,6 @@
 
 .filter-option {
     font-size: 12px;
-}
-
-.filter-option input {
-    accent-color: var(--text);
 }
 
 .results-heading {

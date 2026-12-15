@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { Bookmark, Landmark, MapPin } from 'lucide-react';
 
 import HomePageAnimation from './HomePageAnimation';
+import ShineButton from '../Shared/ShineButton';
 import './home_page.css';
 
 const features = [
@@ -41,12 +42,12 @@ export default function HomePage() {
             </p>
 
             <div className="home-actions">
-              <Link to="/buildings" className="button button-primary">
+              <ShineButton to="/buildings" className="button-primary">
                 Explore buildings
-              </Link>
-              <Link to="/favorites" className="button button-secondary">
+              </ShineButton>
+              <ShineButton to="/favorites" className="button-secondary">
                 View saved
-              </Link>
+              </ShineButton>
             </div>
           </div>
 

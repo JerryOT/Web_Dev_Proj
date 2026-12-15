@@ -1,5 +1,38 @@
 
 import { useState } from 'react';
+import { motion } from 'motion/react';
+
+function FilterOption({ label, count, checked, onChange }) {
+  return (
+    <label className="filter-option">
+      <span>
+        <input type="checkbox" checked={checked} onChange={onChange} />
+        <motion.svg
+          className="filter-check"
+          viewBox="0 0 16 16"
+          aria-hidden="true"
+          initial={false}
+          animate={{ scale: checked ? [1, 1.2, 1] : 1 }}
+          transition={{ duration: 0.25 }}
+        >
+          <motion.path
+            d="M4 8.5l2.5 2.5L12 5.5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            initial={false}
+            animate={{ pathLength: checked ? 1 : 0, opacity: checked ? 1 : 0 }}
+            transition={{ duration: 0.25, ease: 'easeOut' }}
+          />
+        </motion.svg>
+        {label}
+      </span>
+      <small>{count}</small>
+    </label>
+  );
+}
 
 export default function Sidebar({
   countries,
@@ -53,18 +86,13 @@ export default function Sidebar({
         {openSections.country && (
           <div className="filter-options" id="country-filter-options">
             {countries.map((country) => (
-              <label className="filter-option" key={country}>
-                <span>
-                  <input
-                    type="checkbox"
-                    checked={selectedCountries.includes(country)}
-                    onChange={() => onCountryChange(country)}
-                  />
-                  {country}
-                </span>
-
-                <small>{countryCounts[country] || 0}</small>
-              </label>
+              <FilterOption
+                key={country}
+                label={country}
+                count={countryCounts[country] || 0}
+                checked={selectedCountries.includes(country)}
+                onChange={() => onCountryChange(country)}
+              />
             ))}
           </div>
         )}
@@ -85,18 +113,13 @@ export default function Sidebar({
         {openSections.period && (
           <div className="filter-options" id="period-filter-options">
             {periods.map((period) => (
-              <label className="filter-option" key={period}>
-                <span>
-                  <input
-                    type="checkbox"
-                    checked={selectedPeriods.includes(period)}
-                    onChange={() => onPeriodChange(period)}
-                  />
-                  {period}
-                </span>
-
-                <small>{periodCounts[period] || 0}</small>
-              </label>
+              <FilterOption
+                key={period}
+                label={period}
+                count={periodCounts[period] || 0}
+                checked={selectedPeriods.includes(period)}
+                onChange={() => onPeriodChange(period)}
+              />
             ))}
           </div>
         )}
