@@ -165,8 +165,7 @@ export default function BuildingDetail({ building, wikidataId, buildingArticle, 
               </ol>
             </section>
           )}
-          <h2>Building Model</h2>
-          <ModelViewer modelId={sketchfabModelId}/>
+          
         </div>
 
         <aside className="building-sidebar">
@@ -196,6 +195,12 @@ export default function BuildingDetail({ building, wikidataId, buildingArticle, 
           </section>
         </aside>
       </div>
+
+      <section className="more-buildings">
+
+        <h2>Building Model</h2>
+          <ModelViewer modelId={sketchfabModelId}/>
+      </section>
 
       {moreBuildings.length > 0 && (
         <section className="more-buildings">
