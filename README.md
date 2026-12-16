@@ -66,6 +66,9 @@ https://webdev-hbe.netlify.app/
 https://docs.google.com/presentation/d/1uxQs3_acG5DjdwAqPAsZ9-eeyfw6jbiBDe3FdTviZBY
 
 ## M4 - Presentation slides
+Uploaded to github
+
+alternative
 https://docs.google.com/presentation/d/1fLSaq4wDmn6UHu0OIhVYT7MtoYXBJ1Ua/edit?usp=sharing&ouid=108351657895759728972&rtpof=true&sd=true
 
 ## M4 - Tiktok Video
