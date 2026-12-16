@@ -62,5 +62,14 @@ service-account keys in `.env.local`.
 ## Public url
 https://webdev-hbe.netlify.app/
 
-## Presentation slides
+## M3 - Presentation slides
 https://docs.google.com/presentation/d/1uxQs3_acG5DjdwAqPAsZ9-eeyfw6jbiBDe3FdTviZBY
+
+## M4 - Presentation slides
+https://docs.google.com/presentation/d/1fLSaq4wDmn6UHu0OIhVYT7MtoYXBJ1Ua/edit?usp=sharing&ouid=108351657895759728972&rtpof=true&sd=true
+
+## M4 - Tiktok Video
+Uploaded to github
+
+alternative
+https://drive.google.com/file/d/1cKAXsKwtBqTO-VfCuk-tRuMd6YZQbq2l/view?usp=sharing
