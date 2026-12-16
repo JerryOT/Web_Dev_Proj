@@ -11,6 +11,8 @@ import {
   UserRound
 } from 'lucide-react';
 import data from '../Datalist/data.json';
+import ModelViewer from './ModelViewer';
+
 
 function readFavorites() {
   try {
@@ -29,7 +31,7 @@ function formatYear(date) {
   return numericYear < 0 ? `${Math.abs(numericYear)} BCE` : String(numericYear);
 }
 
-export default function BuildingDetail({ building, wikidataId, buildingArticle }) {
+export default function BuildingDetail({ building, wikidataId, buildingArticle, sketchfabModelId }) {
   const name = building.buildingLabel?.value || 'Untitled building';
   const location = [
     building.locationLabel?.value,
@@ -162,6 +164,7 @@ export default function BuildingDetail({ building, wikidataId, buildingArticle }
               </ol>
             </section>
           )}
+          
         </div>
 
         <aside className="building-sidebar">
@@ -172,6 +175,8 @@ export default function BuildingDetail({ building, wikidataId, buildingArticle }
                 position={building.coordinate?.value}
                 buildingName = {building.buildingLabel?.value}>
               </Map>
+
+              
             </div>
           </section>
 
@@ -189,6 +194,12 @@ export default function BuildingDetail({ building, wikidataId, buildingArticle }
           </section>
         </aside>
       </div>
+
+      <section className="more-buildings">
+
+        <h2>Building Model</h2>
+          <ModelViewer modelId={sketchfabModelId}/>
+      </section>
 
       {moreBuildings.length > 0 && (
         <section className="more-buildings">
