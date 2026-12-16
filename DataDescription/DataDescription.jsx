@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router';
 import { useState, useEffect } from 'react';
 import { getBuildingDataById, isBuilding, getBuildingArticle } from '../Services/WikiDataService';
-import {getSketchfabModels} from '../Services/sketchfabservice';
+import {getSketchfabModels} from '../Services/sketchfabservice.js';
 import Detail from './Detail';
 import './datadescription.css';
 
